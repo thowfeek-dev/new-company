@@ -80,32 +80,8 @@ export const contactLinks = {
 } as const;
 
 export const navLinks = [
-  { href: "/", label: "Home", enabled: true },
-  { href: "/about", label: "About Us", enabled: false },
-  { href: "/services", label: "Services", enabled: false },
-  { href: "/contact", label: "Contact", enabled: false },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/services", label: "Services" },
+  { href: "/contact", label: "Contact" },
 ] as const;
-
-export const visibleNavLinks = navLinks.filter((link) => link.enabled);
-
-export function isPageEnabled(pathname: string) {
-  const path = pathname.split(/[?#]/)[0] || "/";
-  if (path === "/") return true;
-  const match = navLinks.find(
-    (link) => link.href !== "/" && (path === link.href || path.startsWith(`${link.href}/`)),
-  );
-  return match ? match.enabled : true;
-}
-
-export function consultationHref() {
-  if (isPageEnabled("/contact")) return "/contact";
-  return contactLinks.whatsappHref || contactLinks.emailHref || contactLinks.phoneHref;
-}
-
-export function servicesHref(hash = "") {
-  if (isPageEnabled("/services")) {
-    if (!hash) return "/services";
-    return `/services${hash.startsWith("#") ? hash : `#${hash}`}`;
-  }
-  return "/#services-preview";
-}

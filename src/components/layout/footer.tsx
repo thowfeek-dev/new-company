@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/brand/logo";
 import { TrackClick } from "@/components/analytics/track-click";
-import { contactLinks, servicesHref, siteConfig, visibleNavLinks } from "@/config/site";
+import { contactLinks, navLinks, siteConfig } from "@/config/site";
 import { services } from "@/data/content";
 
 function FooterContact({
@@ -56,7 +56,7 @@ export function Footer() {
         <div className="md:col-span-2">
           <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Explore</h2>
           <ul className="mt-4 space-y-2.5">
-            {visibleNavLinks.map((link) => (
+            {navLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="text-sm text-foreground/85 link-underline">
                   {link.label}
@@ -71,7 +71,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5">
             {services.map((service) => (
               <li key={service.slug}>
-                <Link href={servicesHref(`#${service.slug}`)} className="text-sm text-foreground/85 link-underline">
+                <Link href={service.href} className="text-sm text-foreground/85 link-underline">
                   {service.title}
                   {!service.available ? <span className="ml-1 text-xs text-muted">(Soon)</span> : null}
                 </Link>

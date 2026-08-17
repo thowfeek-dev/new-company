@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import * as motion from "motion/react-client";
+import { AnimatePresence } from "motion/react";
 import { BrandLogo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { TrackClick } from "@/components/analytics/track-click";
-import { consultationHref, visibleNavLinks } from "@/config/site";
+import { navLinks } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -35,10 +36,7 @@ export function Header() {
     setOpen(false);
   }, [pathname]);
 
-  const consultHref = consultationHref();
-  const menuLinks = visibleNavLinks.filter((link) => link.href !== "/");
-  const showMobileMenu = menuLinks.length > 0 || Boolean(consultHref);
-  const activeHref = visibleNavLinks
+  const activeHref = navLinks
     .filter((item) => (item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`)))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
@@ -54,67 +52,57 @@ export function Header() {
       <div className="container-site flex h-16 items-center justify-between md:h-[4.5rem]">
         <BrandLogo />
 
-        {menuLinks.length > 0 ? (
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-            {menuLinks.map((link) => {
-              const active = activeHref === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                    active ? "text-foreground" : "text-muted hover:text-foreground",
-                  )}
-                >
-                  {link.label}
-                  {active && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-3 -bottom-0.5 h-px bg-accent"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-        ) : null}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          {navLinks.map((link) => {
+            const active = activeHref === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                  active ? "text-foreground" : "text-muted hover:text-foreground",
+                )}
+              >
+                {link.label}
+                {active && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className="absolute inset-x-3 -bottom-0.5 h-px bg-accent"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
-          {consultHref ? (
-            <TrackClick event="consultation_click" params={{ location: "header" }}>
-              <Button asChild size="sm">
-                {consultHref.startsWith("/") ? (
-                  <Link href={consultHref}>Get Consultation</Link>
-                ) : (
-                  <a href={consultHref}>Get Consultation</a>
-                )}
-              </Button>
-            </TrackClick>
-          ) : null}
+          <TrackClick event="consultation_click" params={{ location: "header" }}>
+            <Button asChild size="sm">
+              <Link href="/contact">Get Consultation</Link>
+            </Button>
+          </TrackClick>
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
-          {showMobileMenu ? (
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((value) => !value)}
-            >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
-          ) : null}
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
         </div>
       </div>
 
       <AnimatePresence>
-        {open && showMobileMenu ? (
+        {open && (
           <motion.div
             id="mobile-nav"
             initial={{ opacity: 0, height: 0 }}
@@ -124,7 +112,7 @@ export function Header() {
             className="overflow-hidden border-t border-border bg-background lg:hidden"
           >
             <nav className="container-site flex flex-col gap-1 py-6" aria-label="Mobile">
-              {menuLinks.map((link, i) => (
+              {navLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
                   initial={{ opacity: 0, x: -12 }}
@@ -139,20 +127,14 @@ export function Header() {
                   </Link>
                 </motion.div>
               ))}
-              {consultHref ? (
-                <TrackClick event="consultation_click" params={{ location: "mobile_nav" }}>
-                  <Button asChild size="lg" className="mt-4 w-full">
-                    {consultHref.startsWith("/") ? (
-                      <Link href={consultHref}>Get Consultation</Link>
-                    ) : (
-                      <a href={consultHref}>Get Consultation</a>
-                    )}
-                  </Button>
-                </TrackClick>
-              ) : null}
+              <TrackClick event="consultation_click" params={{ location: "mobile_nav" }}>
+                <Button asChild size="lg" className="mt-4 w-full">
+                  <Link href="/contact">Get Consultation</Link>
+                </Button>
+              </TrackClick>
             </nav>
           </motion.div>
-        ) : null}
+        )}
       </AnimatePresence>
     </header>
   );

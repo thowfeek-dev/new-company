@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
 import { TrackClick } from "@/components/analytics/track-click";
@@ -14,22 +13,17 @@ import {
   marketingCapabilities,
   websiteCapabilities,
 } from "@/data/content";
-import { consultationHref, isPageEnabled } from "@/config/site";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = isPageEnabled("/services")
-  ? buildMetadata({
-      title: "Services — ERP, Websites & Digital Marketing",
-      description:
-        "ERP for Odoo, ERPNext, Zoho, Dynamics 365 and SAP, plus website development and digital marketing. Hardware & network coming soon.",
-      path: "/services",
-      keywords: ["Odoo implementation", "ERPNext", "Zoho", "Dynamics 365", "SAP", "website development"],
-    })
-  : { robots: { index: false, follow: false } };
+export const metadata: Metadata = buildMetadata({
+  title: "Services — ERP, Websites & Digital Marketing",
+  description:
+    "ERP for Odoo, ERPNext, Zoho, Dynamics 365 and SAP, plus website development and digital marketing. Hardware & network coming soon.",
+  path: "/services",
+  keywords: ["Odoo implementation", "ERPNext", "Zoho", "Dynamics 365", "SAP", "website development"],
+});
 
 export default function ServicesPage() {
-  if (!isPageEnabled("/services")) notFound();
-  const consultHref = consultationHref();
   return (
     <>
       <JsonLd
@@ -97,19 +91,13 @@ export default function ServicesPage() {
             <VatCallout />
           </Reveal>
 
-          {consultHref ? (
-            <Reveal className="mt-8">
-              <TrackClick event="service_cta_click" params={{ service: "erp" }}>
-                <Button asChild>
-                  {consultHref.startsWith("/") ? (
-                    <Link href={`${consultHref}?service=ERP`}>Talk about ERP</Link>
-                  ) : (
-                    <a href={consultHref}>Talk about ERP</a>
-                  )}
-                </Button>
-              </TrackClick>
-            </Reveal>
-          ) : null}
+          <Reveal className="mt-8">
+            <TrackClick event="service_cta_click" params={{ service: "erp" }}>
+              <Button asChild>
+                <Link href="/contact?service=ERP">Talk about ERP</Link>
+              </Button>
+            </TrackClick>
+          </Reveal>
         </div>
       </section>
 
@@ -127,17 +115,11 @@ export default function ServicesPage() {
                 The site should answer three questions quickly: what you do, who it is for, and how to get in touch. We
                 build around those, then add service pages and contact paths that match how you actually sell.
               </p>
-              {consultHref ? (
-                <TrackClick event="service_cta_click" params={{ service: "website" }}>
-                  <Button asChild className="mt-8">
-                    {consultHref.startsWith("/") ? (
-                      <Link href={`${consultHref}?service=Website%20Development`}>Talk about a website</Link>
-                    ) : (
-                      <a href={consultHref}>Talk about a website</a>
-                    )}
-                  </Button>
-                </TrackClick>
-              ) : null}
+              <TrackClick event="service_cta_click" params={{ service: "website" }}>
+                <Button asChild className="mt-8">
+                  <Link href="/contact?service=Website%20Development">Talk about a website</Link>
+                </Button>
+              </TrackClick>
             </Reveal>
             <Reveal delay={0.08} className="lg:col-span-7">
               <ul className="grid gap-3 sm:grid-cols-2">
@@ -177,19 +159,13 @@ export default function ServicesPage() {
               </StaggerItem>
             ))}
           </Stagger>
-          {consultHref ? (
-            <Reveal className="mt-8">
-              <TrackClick event="service_cta_click" params={{ service: "marketing" }}>
-                <Button asChild variant="outline">
-                  {consultHref.startsWith("/") ? (
-                    <Link href={`${consultHref}?service=Digital%20Marketing`}>Talk about marketing</Link>
-                  ) : (
-                    <a href={consultHref}>Talk about marketing</a>
-                  )}
-                </Button>
-              </TrackClick>
-            </Reveal>
-          ) : null}
+          <Reveal className="mt-8">
+            <TrackClick event="service_cta_click" params={{ service: "marketing" }}>
+              <Button asChild variant="outline">
+                <Link href="/contact?service=Digital%20Marketing">Talk about marketing</Link>
+              </Button>
+            </TrackClick>
+          </Reveal>
         </div>
       </section>
 
@@ -213,17 +189,11 @@ export default function ServicesPage() {
                 infrastructure support matters to your plans, mention it in a consultation and we can note your interest
                 for when the offering is ready.
               </p>
-              {consultHref ? (
-                <TrackClick event="service_cta_click" params={{ service: "hardware_interest" }}>
-                  <Button asChild variant="outline" className="mt-8">
-                    {consultHref.startsWith("/") ? (
-                      <Link href={`${consultHref}?service=Hardware%20%26%20Network`}>Register interest</Link>
-                    ) : (
-                      <a href={consultHref}>Register interest</a>
-                    )}
-                  </Button>
-                </TrackClick>
-              ) : null}
+              <TrackClick event="service_cta_click" params={{ service: "hardware_interest" }}>
+                <Button asChild variant="outline" className="mt-8">
+                  <Link href="/contact?service=Hardware%20%26%20Network">Register interest</Link>
+                </Button>
+              </TrackClick>
             </article>
           </Reveal>
         </div>

@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
 import { TrackClick } from "@/components/analytics/track-click";
 import { ContactForm } from "@/features/contact/contact-form";
 import { JsonLd } from "@/components/seo/json-ld";
-import { contactLinks, isPageEnabled, siteConfig } from "@/config/site";
+import { contactLinks, siteConfig } from "@/config/site";
 import { contactPrep, enquiryOptions } from "@/data/content";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = isPageEnabled("/contact")
-  ? buildMetadata({
-      title: "Contact — Get a Consultation",
-      description: `Contact ${siteConfig.name} about ERP, websites, or digital marketing.`,
-      path: "/contact",
-      keywords: ["ERP consultation", "contact technology company"],
-    })
-  : { robots: { index: false, follow: false } };
+export const metadata: Metadata = buildMetadata({
+  title: "Contact — Get a Consultation",
+  description: `Contact ${siteConfig.name} about ERP, websites, or digital marketing.`,
+  path: "/contact",
+  keywords: ["ERP consultation", "contact technology company"],
+});
 
 function DirectLink({
   href,
@@ -62,7 +59,6 @@ export default async function ContactPage({
   searchParams: Promise<{ service?: string }>;
 }) {
   const params = await searchParams;
-  if (!isPageEnabled("/contact")) notFound();
   const requested = params.service ? decodeURIComponent(params.service) : undefined;
   const defaultService = enquiryOptions.find((option) => option === requested);
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
 import { TrackClick } from "@/components/analytics/track-click";
@@ -9,24 +8,19 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { aboutContent, businessFocus } from "@/data/content";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { consultationHref, isPageEnabled } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const cardAccents = ["bg-accent", "bg-amber", "bg-coral", "bg-indigo", "bg-accent", "bg-amber"] as const;
 
-export const metadata: Metadata = isPageEnabled("/about")
-  ? buildMetadata({
-      title: "About Us — Technology Partner for Businesses",
-      description:
-        "A technology and services partner focused on practical ERP, websites, and digital marketing for businesses of every size.",
-      path: "/about",
-      keywords: ["ERP partner", "technology services for business", "website development"],
-    })
-  : { robots: { index: false, follow: false } };
+export const metadata: Metadata = buildMetadata({
+  title: "About Us — Technology Partner for Businesses",
+  description:
+    "A technology and services partner focused on practical ERP, websites, and digital marketing for businesses of every size.",
+  path: "/about",
+  keywords: ["ERP partner", "technology services for business", "website development"],
+});
 
 export default function AboutPage() {
-  if (!isPageEnabled("/about")) notFound();
-  const consultHref = consultationHref();
   return (
     <>
       <JsonLd
@@ -68,17 +62,11 @@ export default function AboutPage() {
               <h3 className="font-display text-xl font-semibold">Vision</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{aboutContent.vision}</p>
             </div>
-            {consultHref ? (
-              <TrackClick event="consultation_click" params={{ location: "about_sidebar" }}>
-                <Button asChild className="w-full">
-                  {consultHref.startsWith("/") ? (
-                    <Link href={consultHref}>Get Consultation</Link>
-                  ) : (
-                    <a href={consultHref}>Get Consultation</a>
-                  )}
-                </Button>
-              </TrackClick>
-            ) : null}
+            <TrackClick event="consultation_click" params={{ location: "about_sidebar" }}>
+              <Button asChild className="w-full">
+                <Link href="/contact">Get Consultation</Link>
+              </Button>
+            </TrackClick>
           </Reveal>
         </div>
       </section>

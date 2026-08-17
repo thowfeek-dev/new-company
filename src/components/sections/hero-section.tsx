@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import * as motion from "motion/react-client";
+import { useReducedMotion } from "motion/react";
 import { TrackClick } from "@/components/analytics/track-click";
 import { Magnetic } from "@/components/animation/reveal";
 import { HeroSystem } from "@/components/sections/hero-system";
-import { consultationHref, servicesHref } from "@/config/site";
 import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
   const reduce = useReducedMotion();
-  const consultHref = consultationHref();
 
   return (
     <section className="relative min-h-[100svh] overflow-hidden mesh-hero">
@@ -77,21 +76,15 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.85, duration: 0.65 }}
           >
-            {consultHref ? (
-              <Magnetic>
-                <TrackClick event="consultation_click" params={{ location: "hero" }}>
-                  <Button asChild size="lg">
-                    {consultHref.startsWith("/") ? (
-                      <Link href={consultHref}>Get Consultation</Link>
-                    ) : (
-                      <a href={consultHref}>Get Consultation</a>
-                    )}
-                  </Button>
-                </TrackClick>
-              </Magnetic>
-            ) : null}
+            <Magnetic>
+              <TrackClick event="consultation_click" params={{ location: "hero" }}>
+                <Button asChild size="lg">
+                  <Link href="/contact">Get Consultation</Link>
+                </Button>
+              </TrackClick>
+            </Magnetic>
             <Button asChild variant="outline" size="lg">
-              <Link href={servicesHref()}>Explore Services</Link>
+              <Link href="/services">Explore Services</Link>
             </Button>
           </motion.div>
         </div>

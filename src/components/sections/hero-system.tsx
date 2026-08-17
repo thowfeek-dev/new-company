@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import * as motion from "motion/react-client";
+import { useReducedMotion } from "motion/react";
 
 const nodes = [
   { label: "ERP", x: 50, y: 22, fill: "var(--brand-teal)", text: "#ffffff" },

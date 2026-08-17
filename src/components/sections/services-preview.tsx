@@ -1,7 +1,6 @@
 import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ServiceCard } from "@/components/ui/service-card";
-import { servicesHref } from "@/config/site";
 import { services } from "@/data/content";
 
 export function ServicesPreview() {
@@ -24,7 +23,7 @@ export function ServicesPreview() {
               number={erp.number}
               title={erp.title}
               short={erp.short}
-              href={servicesHref(`#${erp.slug}`)}
+              href={erp.href}
               highlights={erp.highlights}
               available={erp.available}
               featured
@@ -37,7 +36,7 @@ export function ServicesPreview() {
                 number={service.number}
                 title={service.title}
                 short={service.short}
-                href={servicesHref(`#${service.slug}`)}
+                href={service.href}
                 highlights={service.highlights}
                 available={service.available}
                 tone={service.tone}

@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
-import { siteConfig, visibleNavLinks } from "@/config/site";
+import { siteConfig } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return visibleNavLinks.map((link) => ({
-    url: `${siteConfig.url}${link.href === "/" ? "" : link.href}`,
+  const routes = ["", "/about", "/services", "/contact"];
+
+  return routes.map((route) => ({
+    url: `${siteConfig.url}${route}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: link.href === "/" ? 1 : 0.8,
+    priority: route === "" ? 1 : 0.8,
   }));
 }

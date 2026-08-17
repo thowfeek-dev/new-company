@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import * as motion from "motion/react-client";
+import { useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 type RevealProps = {
