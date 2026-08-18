@@ -1,19 +1,22 @@
+"use client";
+
 import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
+import { useI18n } from "@/components/i18n/locale-provider";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ServiceCard } from "@/components/ui/service-card";
-import { services } from "@/data/content";
 
 export function ServicesPreview() {
-  const [erp, ...rest] = services;
+  const { t } = useI18n();
+  const [erp, ...rest] = t.services;
 
   return (
     <section className="relative band-teal py-24 md:py-32" id="services-preview">
       <div className="container-site">
         <Reveal>
           <SectionHeader
-            eyebrow="Services"
-            title="Technology that works around your business"
-            description="ERP is the primary offering: finance, stock, sales, and operations in one system. Websites and digital marketing sit around that. Hardware and network services are planned for a later stage."
+            eyebrow={t.servicesPreview.eyebrow}
+            title={t.servicesPreview.title}
+            description={t.servicesPreview.description}
           />
         </Reveal>
 

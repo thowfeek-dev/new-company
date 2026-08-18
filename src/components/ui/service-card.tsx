@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { useI18n } from "@/components/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
 export type ServiceTone = "teal" | "amber" | "coral" | "indigo";
@@ -52,6 +55,7 @@ export function ServiceCard({
   featured = false,
   tone = "teal",
 }: ServiceCardProps) {
+  const { t } = useI18n();
   const palette = toneStyles[tone];
 
   return (
@@ -62,16 +66,16 @@ export function ServiceCard({
         !available && "opacity-90",
       )}
     >
-      <span className={cn("absolute inset-y-0 left-0 w-1", palette.bar)} aria-hidden />
+      <span className={cn("absolute inset-y-0 start-0 w-1", palette.bar)} aria-hidden />
       <div className="flex items-start justify-between gap-4">
         <p className={cn("font-display text-sm font-semibold tracking-[0.14em]", palette.number)}>{number}</p>
         {!available ? (
           <span className="rounded-full border border-dashed border-border-strong px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">
-            Coming soon
+            {t.common.soon}
           </span>
         ) : featured ? (
           <span className={cn("rounded-full px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em]", palette.chip)}>
-            Primary service
+            {t.common.primaryService}
           </span>
         ) : null}
       </div>
@@ -88,8 +92,8 @@ export function ServiceCard({
         href={href}
         className="mt-7 inline-flex items-center gap-1 text-sm font-semibold text-secondary link-underline"
       >
-        {available ? "View service" : "See details"}
-        <ArrowUpRight className="h-4 w-4" aria-hidden />
+        {available ? t.common.viewService : t.common.seeDetails}
+        <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
       </Link>
     </article>
   );

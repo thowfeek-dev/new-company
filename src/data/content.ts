@@ -2,7 +2,7 @@ export const erpPlatforms = [
   {
     name: "Odoo",
     summary:
-      "Modular applications for sales, inventory, accounting, and operations. A fit when a company wants one suite that can grow module by module.",
+      "Modular applications covering the full business. A fit when a company wants one suite that can cover every process, not a short list of modules.",
   },
   {
     name: "ERPNext",
@@ -29,11 +29,15 @@ export const erpPlatforms = [
 export const erpModules = [
   {
     title: "Finance",
-    text: "Chart of accounts, invoices, payments, and reporting — the core of day-to-day accounting in the ERP.",
+    text: "Chart of accounts, invoices, payments, tax, and reporting — day-to-day accounting inside the ERP.",
   },
   {
     title: "Sales",
     text: "Quotations, orders, and customer records connected to stock and invoices so sales does not live in a separate spreadsheet.",
+  },
+  {
+    title: "CRM",
+    text: "Leads, pipeline, and customer history connected to quotations, delivery, and support.",
   },
   {
     title: "Inventory",
@@ -42,6 +46,46 @@ export const erpModules = [
   {
     title: "Purchasing",
     text: "Vendor bills, receipts, and purchase orders tied to inventory and accounts payable.",
+  },
+  {
+    title: "Manufacturing",
+    text: "Bills of materials, work orders, and shop-floor flow tied to stock, quality, and costing.",
+  },
+  {
+    title: "Human Resources",
+    text: "Employees, attendance, leave, and organisation structure in the same system as payroll and projects.",
+  },
+  {
+    title: "Payroll",
+    text: "Salary rules, payslips, and statutory items posted into finance.",
+  },
+  {
+    title: "Projects",
+    text: "Tasks, timesheets, and delivery tracking linked to billing and resource planning.",
+  },
+  {
+    title: "Point of Sale",
+    text: "Counter and retail sales that post into inventory and accounts as they happen.",
+  },
+  {
+    title: "Helpdesk",
+    text: "Tickets and after-sales support tied to customers, products, and service levels.",
+  },
+  {
+    title: "Quality",
+    text: "Checks, alerts, and non-conformance tracking on receipts, production, and delivery.",
+  },
+  {
+    title: "Maintenance",
+    text: "Equipment, work requests, and preventive schedules for plant and assets.",
+  },
+  {
+    title: "Assets",
+    text: "Fixed assets, depreciation, and tracking connected to finance and operations.",
+  },
+  {
+    title: "E-commerce",
+    text: "Online catalogue and orders that flow into sales, stock, and invoicing.",
   },
   {
     title: "Reporting",
@@ -55,7 +99,7 @@ export const services = [
     number: "01",
     title: "ERP",
     tone: "teal" as const,
-    short: "Connect finance, inventory, sales, and operations in one system your team can run.",
+    short: "Connect the whole business in one ERP — all modules, not a limited set — in a system your team can run.",
     description:
       "We help businesses select, implement, and configure ERP platforms so core processes can be managed in one place.",
     href: "/services#erp",
@@ -158,7 +202,7 @@ export const howWeWork = [
   {
     step: "01",
     title: "Understand the business",
-    text: "We start with how you sell, invoice, stock, and report today — not with a product demo.",
+    text: "We start with how the business runs today — across operations, people, and customers — not with a product demo.",
   },
   {
     step: "02",
@@ -180,7 +224,7 @@ export const howWeWork = [
 export const whoItsFor = [
   {
     title: "Growing companies",
-    text: "Organisations that have outgrown spreadsheets and need one place for finance, stock, and sales.",
+    text: "Organisations that have outgrown spreadsheets and need one system for the whole operation — every ERP module, not only finance and sales.",
   },
   {
     title: "Teams that need a clearer website",
@@ -199,7 +243,7 @@ export const businessFocus = [
   },
   {
     title: "Business-focused solutions",
-    text: "Implementation follows how the business works — finance, stock, sales, and customer contact.",
+    text: "Implementation follows how the business works — across all ERP modules and customer contact.",
   },
   {
     title: "Scalable systems",

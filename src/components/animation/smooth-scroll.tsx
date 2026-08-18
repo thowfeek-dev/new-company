@@ -1,12 +1,64 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+
+type LenisInstance = {
+  raf: (time: number) => void;
+  destroy: () => void;
+  scrollTo: (
+    target: number | string | HTMLElement,
+    options?: { offset?: number; immediate?: boolean; force?: boolean },
+  ) => void;
+};
+
+let lenis: LenisInstance | null = null;
+
+const HEADER_OFFSET = -88;
+
+export function resetPageScroll() {
+  const hash = window.location.hash;
+
+  if (hash) {
+    const id = decodeURIComponent(hash.slice(1));
+    const el = document.getElementById(id);
+    if (el) {
+      if (lenis) {
+        lenis.scrollTo(el, { offset: HEADER_OFFSET, immediate: true, force: true });
+      } else {
+        const top = el.getBoundingClientRect().top + window.scrollY + HEADER_OFFSET;
+        window.scrollTo(0, Math.max(0, top));
+      }
+      return;
+    }
+  }
+
+  if (lenis) {
+    lenis.scrollTo(0, { immediate: true, force: true });
+  }
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
 
 /**
  * Lenis is loaded only on fine-pointer desktops after the browser is idle,
  * so it does not compete with first paint / LCP.
  */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const lenisRef = useRef<LenisInstance | null>(null);
+
+  useLayoutEffect(() => {
+    resetPageScroll();
+    const frame = requestAnimationFrame(resetPageScroll);
+    const timer = window.setTimeout(resetPageScroll, 80);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -31,21 +83,23 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     }
 
     let destroyed = false;
-    let lenis: { raf: (t: number) => void; destroy: () => void } | null = null;
     let frame = 0;
 
     const start = async () => {
       const { default: Lenis } = await import("lenis");
       if (destroyed) return;
 
-      lenis = new Lenis({
+      const instance = new Lenis({
         duration: 1.05,
         smoothWheel: true,
         touchMultiplier: 1.1,
-      });
+      }) as unknown as LenisInstance;
+
+      lenis = instance;
+      lenisRef.current = instance;
 
       const raf = (time: number) => {
-        lenis?.raf(time);
+        instance.raf(time);
         frame = requestAnimationFrame(raf);
       };
       frame = requestAnimationFrame(raf);
@@ -67,7 +121,11 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
         clearTimeout(idleId as number);
       }
       cancelAnimationFrame(frame);
-      lenis?.destroy();
+      lenisRef.current?.destroy();
+      if (lenis === lenisRef.current) {
+        lenis = null;
+      }
+      lenisRef.current = null;
     };
   }, []);
 

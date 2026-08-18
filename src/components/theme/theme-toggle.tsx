@@ -4,15 +4,17 @@ import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/components/i18n/locale-provider";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const { t } = useI18n();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
   if (!mounted) {
-    return <Button variant="ghost" size="icon" aria-label="Toggle theme" className="opacity-0" />;
+    return <Button variant="ghost" size="icon" aria-label={t.theme.toggle} className="opacity-0" />;
   }
 
   const isDark = resolvedTheme === "dark";
@@ -21,7 +23,7 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDark ? t.theme.toLight : t.theme.toDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="relative overflow-hidden"
     >

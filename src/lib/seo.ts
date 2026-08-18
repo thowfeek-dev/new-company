@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { isPlaceholder, siteConfig } from "@/config/site";
+import type { Locale } from "@/i18n/config";
 
 type BuildMetaInput = {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
+  locale?: Locale;
 };
 
 export function absoluteUrl(path = "/") {
@@ -18,6 +20,7 @@ export function buildMetadata({
   description,
   path,
   keywords = [],
+  locale = "en",
 }: BuildMetaInput): Metadata {
   const url = absoluteUrl(path);
   return {
@@ -27,7 +30,7 @@ export function buildMetadata({
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      locale: "en",
+      locale: locale === "ar" ? "ar_AR" : "en",
       url,
       siteName: siteConfig.name,
       title: `${title} | ${siteConfig.name}`,
@@ -50,13 +53,13 @@ export function buildMetadata({
   };
 }
 
-export function organizationJsonLd() {
+export function organizationJsonLd(description: string = siteConfig.description, locale: Locale = "en") {
   const organization: Record<string, unknown> = {
     "@type": ["Organization", "ProfessionalService"],
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     url: siteConfig.url,
-    description: siteConfig.description,
+    description,
     knowsAbout: [
       "ERP",
       "Odoo",
@@ -64,7 +67,8 @@ export function organizationJsonLd() {
       "Zoho",
       "Microsoft Dynamics 365",
       "SAP",
-      "ERP finance",
+      "ERP implementation",
+      "ERP modules",
       "Website development",
       "Digital marketing",
     ],
@@ -95,9 +99,9 @@ export function organizationJsonLd() {
         "@id": `${siteConfig.url}/#website`,
         url: siteConfig.url,
         name: siteConfig.name,
-        description: siteConfig.description,
+        description,
         publisher: { "@id": `${siteConfig.url}/#organization` },
-        inLanguage: "en",
+        inLanguage: locale === "ar" ? "ar" : "en",
       },
     ],
   };

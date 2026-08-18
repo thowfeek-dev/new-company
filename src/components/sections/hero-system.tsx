@@ -2,15 +2,16 @@
 
 import * as motion from "motion/react-client";
 import { useReducedMotion } from "motion/react";
-
-const nodes = [
-  { label: "ERP", x: 50, y: 22, fill: "var(--brand-teal)", text: "#ffffff" },
-  { label: "Websites", x: 18, y: 62, fill: "var(--brand-amber)", text: "#ffffff" },
-  { label: "Marketing", x: 82, y: 62, fill: "var(--brand-coral)", text: "#ffffff" },
-] as const;
+import { useI18n } from "@/components/i18n/locale-provider";
 
 export function HeroSystem() {
   const reduce = useReducedMotion();
+  const { t } = useI18n();
+  const nodes = [
+    { label: t.hero.diagram.erp, x: 50, y: 22, fill: "var(--brand-teal)", text: "#ffffff" },
+    { label: t.hero.diagram.websites, x: 18, y: 62, fill: "var(--brand-amber)", text: "#ffffff" },
+    { label: t.hero.diagram.marketing, x: 82, y: 62, fill: "var(--brand-coral)", text: "#ffffff" },
+  ] as const;
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-md select-none lg:max-w-none" aria-hidden>
@@ -61,9 +62,9 @@ export function HeroSystem() {
           </g>
         ))}
         <g opacity="0.9">
-          <rect x="36" y="82" width="28" height="9" rx="2" fill="none" stroke="var(--brand-indigo)" strokeDasharray="1.4 1.2" />
+          <rect x="32" y="82" width="36" height="9" rx="2" fill="none" stroke="var(--brand-indigo)" strokeDasharray="1.4 1.2" />
           <text x="50" y="87.8" textAnchor="middle" fontSize="2.6" fill="var(--brand-indigo)">
-            Hardware · Soon
+            {t.hero.diagram.hardware}
           </text>
         </g>
       </svg>
