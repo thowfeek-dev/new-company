@@ -8,7 +8,7 @@ import * as motion from "motion/react-client";
 import { AnimatePresence } from "motion/react";
 import { BrandLogo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-// import { LocaleToggle } from "@/components/i18n/locale-toggle";
+import { LocaleToggle } from "@/components/i18n/locale-toggle";
 import { Button } from "@/components/ui/button";
 import { TrackClick } from "@/components/analytics/track-click";
 import { useI18n } from "@/components/i18n/locale-provider";
@@ -86,7 +86,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          {/* <LocaleToggle /> */}
+          <LocaleToggle />
           <ThemeToggle />
           <TrackClick event="consultation_click" params={{ location: "header" }}>
             <Button asChild size="sm">
@@ -96,7 +96,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
-          {/* <LocaleToggle /> */}
+          <LocaleToggle />
           <ThemeToggle />
           <Button
             variant="ghost"
