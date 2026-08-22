@@ -9,7 +9,7 @@ export async function generateMetadata() {
     title: t.meta.homeTitle,
     description: t.site.description,
     path: "/",
-    keywords: ["ERP implementation", "business website development", "digital marketing"],
+    keywords: ["AI ERP implementation", "business website development", "digital marketing", "hardware and network", "AI CCTV", "AI integration"],
     locale,
   });
 }

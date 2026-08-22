@@ -11,6 +11,7 @@ const schema = z.object({
     "Website Development",
     "Digital Marketing",
     "Hardware & Network",
+    "AI Integration",
     "General Enquiry",
   ]),
   message: z.string().min(10),

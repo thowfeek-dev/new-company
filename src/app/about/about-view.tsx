@@ -11,7 +11,7 @@ import { useI18n } from "@/components/i18n/locale-provider";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const cardAccents = ["bg-accent", "bg-amber", "bg-coral", "bg-indigo", "bg-accent", "bg-amber"] as const;
+const cardAccents = ["bg-accent", "bg-amber", "bg-coral", "bg-secondary", "bg-indigo", "bg-accent"] as const;
 
 export function AboutView() {
   const { t } = useI18n();

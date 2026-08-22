@@ -10,7 +10,7 @@ export async function generateMetadata() {
     title: t.meta.contactTitle,
     description: t.meta.contactDescription,
     path: "/contact",
-    keywords: ["ERP consultation", "contact technology company"],
+    keywords: ["ERP consultation", "AI integration", "digital marketing", "hardware and network", "AI CCTV", "contact technology company"],
     locale,
   });
 }

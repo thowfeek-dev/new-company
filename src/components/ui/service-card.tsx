@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
-export type ServiceTone = "teal" | "amber" | "coral" | "indigo";
+export type ServiceTone = "teal" | "amber" | "coral" | "navy" | "indigo";
 
 const toneStyles: Record<ServiceTone, { bar: string; number: string; chip: string; border: string }> = {
   teal: {
@@ -25,6 +25,12 @@ const toneStyles: Record<ServiceTone, { bar: string; number: string; chip: strin
     number: "text-coral",
     chip: "bg-coral/10 text-coral",
     border: "border-coral/35",
+  },
+  navy: {
+    bar: "bg-secondary",
+    number: "text-secondary",
+    chip: "bg-secondary/10 text-secondary",
+    border: "border-secondary/35",
   },
   indigo: {
     bar: "bg-indigo",

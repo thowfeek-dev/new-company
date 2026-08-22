@@ -18,11 +18,14 @@ export function HeroSection() {
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -start-20 top-24 h-64 w-64 rounded-full bg-[var(--surface-glow)] blur-3xl" />
         <div className="absolute end-10 top-32 h-52 w-52 rounded-full bg-[var(--surface-glow-amber)] blur-3xl" />
+        <div className="absolute bottom-24 start-1/3 h-48 w-48 rounded-full bg-[var(--surface-glow-navy)] blur-3xl" />
         <div className="absolute bottom-8 end-0 h-72 w-72 rounded-full bg-[var(--surface-glow-coral)] blur-3xl" />
       </div>
 
+      <div className="pointer-events-none absolute inset-0 hero-grid-mask opacity-40" />
+
       <div className="container-site relative grid min-h-[100svh] items-center gap-10 pb-16 pt-28 lg:grid-cols-12 lg:gap-8 lg:pb-20 lg:pt-24">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -91,7 +94,7 @@ export function HeroSection() {
         </div>
 
         <motion.div
-          className="lg:col-span-5"
+          className="lg:col-span-6"
           initial={reduce ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}

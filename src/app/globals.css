@@ -23,6 +23,7 @@
   --color-amber: var(--brand-amber);
   --color-coral: var(--brand-coral);
   --color-indigo: var(--brand-indigo);
+  --color-navy: var(--brand-navy);
   --font-sans: var(--font-manrope), var(--font-arabic);
   --font-display: var(--font-jakarta), var(--font-arabic);
   --radius-sm: var(--radius-sm);
@@ -134,6 +135,60 @@
       var(--background);
   }
 
+  .hero-grid-mask {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 2.75rem 2.75rem;
+    mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 20%, transparent 72%);
+    opacity: 0.45;
+  }
+
+  .hero-spin {
+    animation: hero-spin 28s linear infinite;
+  }
+
+  .hero-spin-slow {
+    animation: hero-spin 52s linear infinite;
+  }
+
+  .hero-spin-ccw {
+    animation: hero-spin-ccw 38s linear infinite;
+  }
+
+  .hero-dash {
+    animation: hero-dash 10s linear infinite;
+  }
+
+  .hero-glow {
+    animation: hero-glow 4.8s ease-in-out infinite;
+  }
+
+  .hero-float {
+    animation: hero-float 5.2s ease-in-out infinite;
+  }
+
+  .hero-scan {
+    animation: hero-spin 9s linear infinite;
+    transform-origin: center;
+  }
+
+  .hero-orbit {
+    animation: hero-spin var(--orbit-s, 40s) linear infinite;
+  }
+
+  .hero-orbit-rev {
+    animation: hero-spin-ccw var(--orbit-s, 40s) linear infinite;
+  }
+
+  .hero-orbit .hero-orbit-label {
+    animation: hero-spin-ccw var(--orbit-s, 40s) linear infinite;
+  }
+
+  .hero-orbit-rev .hero-orbit-label {
+    animation: hero-spin var(--orbit-s, 40s) linear infinite;
+  }
+
   .band-teal {
     background: linear-gradient(180deg, var(--tint-teal), transparent 70%);
   }
@@ -150,9 +205,13 @@
     background: linear-gradient(180deg, var(--tint-indigo), transparent 70%);
   }
 
+  .band-navy {
+    background: linear-gradient(180deg, var(--tint-navy), transparent 70%);
+  }
+
   .cv-auto {
     content-visibility: auto;
-    contain-intrinsic-size: 1px 700px;
+    contain-intrinsic-size: auto 1400px;
   }
 
   .link-underline {
@@ -178,6 +237,46 @@
   }
   to {
     transform: translateX(calc(-100% - var(--gap, 1rem)));
+  }
+}
+
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-spin-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes hero-dash {
+  to {
+    stroke-dashoffset: -96;
+  }
+}
+
+@keyframes hero-glow {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
   }
 }
 

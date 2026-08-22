@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
 export const runtime = "nodejs";
-export const alt = `${siteConfig.name} — ERP, websites, and digital marketing`;
+export const alt = `${siteConfig.name} — AI-powered ERP, websites, hardware, and digital marketing`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -35,14 +35,14 @@ export default function OgImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.08, maxWidth: 920 }}>
-            Technology solutions built around your business
+            AI-powered technology built around your business
           </div>
           <div style={{ fontSize: 26, color: "#9aabae", maxWidth: 820 }}>
-            ERP, websites, and digital marketing for businesses of every size
+            AI-powered ERP, websites, digital marketing, and hardware and network
           </div>
         </div>
         <div style={{ display: "flex", gap: 28, fontSize: 20, color: "#8aa0a4" }}>
-          <span>Odoo · ERPNext · Zoho · Dynamics 365 · SAP</span>
+          <span>ERP · Websites · Hardware · Digital Marketing</span>
         </div>
       </div>
     ),

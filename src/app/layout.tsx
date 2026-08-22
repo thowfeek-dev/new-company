@@ -101,7 +101,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={localeHtmlLang(locale)}
       dir={localeDir(locale)}
-      className={`${manrope.variable} ${jakarta.variable} ${notoArabic.variable} h-full`}
+      className={`${manrope.variable} ${jakarta.variable} ${notoArabic.variable} min-h-full`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans antialiased">

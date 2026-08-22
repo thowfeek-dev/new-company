@@ -35,13 +35,16 @@ export function ServicesView() {
         </div>
       </section>
 
-      <section id="erp" className="cv-auto scroll-mt-24 band-teal py-20 md:py-28">
+      <section id="erp" className="scroll-mt-24 band-teal py-20 md:py-28">
         <div className="container-site">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">01</p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-5xl">{t.servicesPage.erp.title}</h2>
             <p className="mt-4 max-w-2xl text-muted md:text-lg">{t.servicesPage.erp.p1}</p>
             <p className="mt-4 max-w-2xl text-muted">{t.servicesPage.erp.p2}</p>
+            <p className="mt-5 max-w-2xl rounded-xl border border-accent/25 bg-accent/10 px-4 py-3 text-sm leading-relaxed text-foreground/90">
+              {t.servicesPage.erp.aiNote}
+            </p>
           </Reveal>
 
           <Reveal className="mt-14">
@@ -84,7 +87,7 @@ export function ServicesView() {
         </div>
       </section>
 
-      <section id="website-development" className="cv-auto scroll-mt-24 border-y border-border band-amber py-20 md:py-28">
+      <section id="website-development" className="scroll-mt-24 border-y border-border band-amber py-20 md:py-28">
         <div className="container-site">
           <div className="grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
@@ -112,7 +115,7 @@ export function ServicesView() {
         </div>
       </section>
 
-      <section id="digital-marketing" className="cv-auto scroll-mt-24 band-coral py-20 md:py-28">
+      <section id="digital-marketing" className="scroll-mt-24 band-coral py-20 md:py-28">
         <div className="container-site">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-coral">03</p>
@@ -131,7 +134,7 @@ export function ServicesView() {
             ))}
           </Stagger>
           <Reveal className="mt-8">
-            <TrackClick event="service_cta_click" params={{ service: "marketing" }}>
+            <TrackClick event="service_cta_click" params={{ service: "digital_marketing" }}>
               <Button asChild variant="outline">
                 <Link href="/contact?service=Digital%20Marketing">{t.servicesPage.marketing.cta}</Link>
               </Button>
@@ -140,26 +143,59 @@ export function ServicesView() {
         </div>
       </section>
 
-      <section id="hardware-network" className="cv-auto scroll-mt-24 border-t border-border py-20 md:py-28">
+      <section id="hardware-network" className="scroll-mt-24 border-t border-border band-navy py-20 md:py-28">
         <div className="container-site">
-          <Reveal>
-            <article className="rounded-3xl border border-dashed border-border-strong bg-background-elevated/60 p-8 md:p-12">
-              <div className="flex flex-wrap items-center gap-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo">04</p>
-                <span className="rounded-full border border-border-strong px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-muted">
-                  {t.common.soon}
-                </span>
-              </div>
-              <h2 className="mt-4 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.hardware.title}</h2>
-              <p className="mt-4 max-w-2xl text-muted md:text-lg">{t.servicesPage.hardware.p1}</p>
-              <p className="mt-3 max-w-2xl text-sm text-muted">{t.servicesPage.hardware.p2}</p>
-              <TrackClick event="service_cta_click" params={{ service: "hardware_interest" }}>
-                <Button asChild variant="outline" className="mt-8">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">04</p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.hardware.title}</h2>
+              <p className="mt-4 text-muted md:text-lg">{t.servicesPage.hardware.p1}</p>
+              <p className="mt-4 text-muted">{t.servicesPage.hardware.p2}</p>
+              <TrackClick event="service_cta_click" params={{ service: "hardware_network" }}>
+                <Button asChild className="mt-8">
                   <Link href="/contact?service=Hardware%20%26%20Network">{t.servicesPage.hardware.cta}</Link>
                 </Button>
               </TrackClick>
-            </article>
-          </Reveal>
+            </Reveal>
+            <Reveal delay={0.08} className="lg:col-span-7">
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {t.hardwareCapabilities.map((item) => (
+                  <li key={item.title} className="rounded-xl border border-border bg-background px-4 py-4">
+                    <p className="font-medium">{item.title}</p>
+                    <p className="mt-1 text-sm text-muted">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="ai-integration" className="scroll-mt-24 border-t border-border band-indigo py-20 md:py-28">
+        <div className="container-site">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo">05</p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.ai.title}</h2>
+              <p className="mt-4 text-muted md:text-lg">{t.servicesPage.ai.p1}</p>
+              <p className="mt-4 text-muted">{t.servicesPage.ai.p2}</p>
+              <TrackClick event="service_cta_click" params={{ service: "ai_integration" }}>
+                <Button asChild className="mt-8">
+                  <Link href="/contact?service=AI%20Integration">{t.servicesPage.ai.cta}</Link>
+                </Button>
+              </TrackClick>
+            </Reveal>
+            <Reveal delay={0.08} className="lg:col-span-7">
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {t.aiCapabilities.map((item) => (
+                  <li key={item.title} className="rounded-xl border border-border bg-background px-4 py-4">
+                    <p className="font-medium">{item.title}</p>
+                    <p className="mt-1 text-sm text-muted">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
         </div>
       </section>
 

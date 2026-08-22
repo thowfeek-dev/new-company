@@ -99,48 +99,60 @@ export const services = [
     number: "01",
     title: "ERP",
     tone: "teal" as const,
-    short: "Connect the whole business in one ERP — all modules, not a limited set — in a system your team can run.",
+    short: "Connect the whole business in one ERP — all modules, with AI automation in every area — in a system your team can run.",
     description:
-      "We help businesses select, implement, and configure ERP platforms so core processes can be managed in one place.",
+      "We help businesses select, implement, and configure ERP platforms so core processes can be managed in one place, with artificial intelligence automating routine work across every module.",
     href: "/services#erp",
     available: true,
-    highlights: ["Odoo", "ERPNext", "Zoho", "Dynamics 365", "SAP"],
+    highlights: ["AI automation", "Odoo", "ERPNext", "Zoho", "Dynamics 365", "SAP"],
   },
   {
     slug: "website-development",
     number: "02",
     title: "Website Development",
     tone: "amber" as const,
-    short: "Modern, responsive business websites designed around your goals and how customers actually enquire.",
+    short: "Modern, responsive business websites — with AI assisting drafts and structure — designed around how customers actually enquire.",
     description:
-      "We build websites that explain your offer clearly, work well on mobile, and support the way customers find and contact you. Structure, performance, and search-friendly implementation come before decoration.",
+      "We build websites that explain your offer clearly, work well on mobile, and support the way customers find and contact you. AI assists with drafts and structure. Performance and search-friendly implementation come before decoration.",
     href: "/services#website-development",
     available: true,
-    highlights: ["Responsive websites", "Business-focused design", "Performance", "SEO-friendly implementation"],
+    highlights: ["Responsive websites", "AI-assisted content", "Performance", "SEO-friendly implementation"],
   },
   {
     slug: "digital-marketing",
     number: "03",
     title: "Digital Marketing",
     tone: "coral" as const,
-    short: "Improve your digital presence and reach the customers who need you — without promised ROI.",
+    short: "Improve your digital presence and reach the customers who need you — with AI supporting content and campaigns, without promised ROI.",
     description:
-      "We support practical digital marketing work — presence, search visibility, content, and campaign support. The aim is clearer reach, not guaranteed volume.",
+      "We support practical digital marketing work — presence, search visibility, content, and campaign support, with AI assisting drafts and refinement. The aim is clearer reach, not guaranteed volume.",
     href: "/services#digital-marketing",
     available: true,
-    highlights: ["Digital presence", "Search visibility", "Content", "Campaign support"],
+    highlights: ["Digital presence", "Search visibility", "AI content support", "Campaign support"],
   },
   {
     slug: "hardware-network",
     number: "04",
-    title: "Hardware & Network",
-    tone: "indigo" as const,
-    short: "Infrastructure support is planned for a later stage and is not available to book today.",
+    title: "Hardware & Net",
+    tone: "navy" as const,
+    short: "Network, ELV, and hardware on site, installed so your team can run it.",
     description:
-      "Hardware and network services are not available yet. This offering is in planning and will be introduced once the service is ready to deliver properly.",
+      "We supply and install hardware and network, with artificial intelligence in CCTV analytics, detection, and alerts — not only in the ERP.",
     href: "/services#hardware-network",
-    available: false,
-    highlights: ["Coming soon"],
+    available: true,
+    highlights: ["AI CCTV", "Networking", "ELV", "Home automation"],
+  },
+  {
+    slug: "ai-integration",
+    number: "05",
+    title: "AI Integration",
+    tone: "indigo" as const,
+    short: "Put artificial intelligence into the systems you already run — ERP, websites, digital marketing, hardware, and CCTV.",
+    description:
+      "We integrate AI into existing processes: document handling, assistants, AI CCTV, forecasts, and automation that posts back into ERP.",
+    href: "/services#ai-integration",
+    available: true,
+    highlights: ["ERP AI", "AI CCTV", "Document AI", "Custom integrations"],
   },
 ] as const;
 
@@ -212,7 +224,7 @@ export const howWeWork = [
   {
     step: "03",
     title: "Implement",
-    text: "Configure the ERP, build the website, or set up marketing work in a sequence your team can follow.",
+    text: "Configure the ERP with AI, build the website, set up digital marketing, or install hardware and network in a sequence your team can follow.",
   },
   {
     step: "04",
@@ -232,7 +244,7 @@ export const whoItsFor = [
   },
   {
     title: "Established operations",
-    text: "Companies that already run day to day and want systems, a web presence, and marketing that match how they work.",
+    text: "Companies that already run day to day and want AI across software and hardware — websites, digital marketing, and network — that match how they work.",
   },
 ] as const;
 
@@ -265,13 +277,13 @@ export const businessFocus = [
 
 export const aboutContent = {
   whoWeAre:
-    "We are a technology and services partner for businesses of all sizes. The work is practical: connect operations with ERP, present the company clearly online, and support digital marketing that customers can find.",
+    "We are a technology and services partner for businesses of all sizes. The work is practical: connect operations with AI-powered ERP, present the company clearly online, support digital marketing, and install hardware and network.",
   whoWeAreLong:
-    "Most teams do not need a transformation programme. They need a system that invoices correctly, a website that explains the offer, and marketing work that is honest about what can be measured. That is the work we take on.",
+    "Most teams do not need a transformation programme. They need a system that invoices correctly, AI wherever it removes routine work, a website that explains the offer, digital marketing that is honest about what can be measured, and hardware that actually runs on site. That is the work we take on.",
   mission:
-    "Help businesses use technology more effectively — with systems and websites that match how they actually operate.",
+    "Help businesses use artificial intelligence and technology more effectively — in software, websites, and hardware — matching how they actually operate.",
   vision:
-    "Become a reliable technology partner for organisations that need clear advice, careful implementation, and ongoing support.",
+    "Become a reliable technology partner for organisations that need clear advice, careful AI implementation, and ongoing support.",
   expect:
     "You should expect a defined scope, a system your team can run, and language that does not hide uncertainty. You should not expect guaranteed leads or guaranteed savings.",
 } as const;
@@ -287,7 +299,7 @@ export const vatCopy = {
 export const contactPrep = [
   {
     title: "What to tell us",
-    text: "The service you need (ERP, website, or marketing) and how you work today. A short note is enough.",
+    text: "The service you need (ERP, website, digital marketing, hardware and network, or AI integration) and how you work today. A short note is enough.",
   },
   {
     title: "What happens next",
@@ -304,5 +316,6 @@ export const enquiryOptions = [
   "Website Development",
   "Digital Marketing",
   "Hardware & Network",
+  "AI Integration",
   "General Enquiry",
 ] as const;

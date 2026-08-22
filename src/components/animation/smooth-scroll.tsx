@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 type LenisInstance = {
   raf: (time: number) => void;
   destroy: () => void;
+  resize: () => void;
   scrollTo: (
     target: number | string | HTMLElement,
     options?: { offset?: number; immediate?: boolean; force?: boolean },
@@ -93,16 +94,33 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
         duration: 1.05,
         smoothWheel: true,
         touchMultiplier: 1.1,
+        autoResize: true,
       }) as unknown as LenisInstance;
 
       lenis = instance;
       lenisRef.current = instance;
+      instance.resize();
+
+      const resize = () => instance.resize();
+      const observer = new ResizeObserver(resize);
+      observer.observe(document.documentElement);
+      observer.observe(document.body);
+      window.addEventListener("load", resize);
+      window.addEventListener("orientationchange", resize);
 
       const raf = (time: number) => {
         instance.raf(time);
         frame = requestAnimationFrame(raf);
       };
       frame = requestAnimationFrame(raf);
+
+      const previousDestroy = instance.destroy.bind(instance);
+      instance.destroy = () => {
+        observer.disconnect();
+        window.removeEventListener("load", resize);
+        window.removeEventListener("orientationchange", resize);
+        previousDestroy();
+      };
     };
 
     const ric = window.requestIdleCallback ?? ((cb: IdleRequestCallback) => window.setTimeout(cb, 1200));

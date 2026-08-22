@@ -51,9 +51,9 @@ function mailtoHref(email: string) {
 export const siteConfig = {
   name: readEnv(process.env.NEXT_PUBLIC_COMPANY_NAME, "[Company Name]"),
   legalName: readEnv(process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME, "[Company Legal Name]"),
-  tagline: "Technology that works around your business.",
+  tagline: "AI-powered technology that works around your business.",
   description:
-    "Practical ERP, websites, and digital marketing for businesses of every size.",
+    "AI-powered ERP, websites, digital marketing, and hardware and network for businesses of every size.",
   url: resolveSiteUrl(),
   email: readEnv(process.env.NEXT_PUBLIC_EMAIL, "[email@company.com]"),
   phone: readEnv(process.env.NEXT_PUBLIC_PHONE, "[Phone Number]"),
@@ -70,6 +70,12 @@ export const siteConfig = {
     "SAP",
     "website development",
     "digital marketing",
+    "hardware and network",
+    "AI CCTV",
+    "ELV",
+    "AI integration",
+    "artificial intelligence ERP",
+    "AI automation",
   ],
 } as const;
 
