@@ -14,6 +14,7 @@ export const en = {
     home: "Home",
     about: "About Us",
     services: "Services",
+    learning: "Learning",
     contact: "Contact",
     primary: "Primary",
     mobile: "Mobile",
@@ -133,6 +134,42 @@ export const en = {
     description:
       "Tell us what you need — AI-powered ERP, a website, digital marketing, hardware and network, or AI integration — and we will follow up with a consultation.",
     consult: "Get Consultation",
+  },
+  learning: {
+    eyebrow: "Learning Hub",
+    title: "ERP videos and user manuals in one place",
+    intro:
+      "Watch platform walkthroughs for Odoo, ERPNext, Zoho, Dynamics 365, and SAP, then open the matching user manuals to preview or download. New manuals added to the library appear here automatically.",
+    jumpVideos: "Watch videos",
+    jumpManuals: "Open manuals",
+    filterLabel: "Filter by ERP platform",
+    all: "All platforms",
+    close: "Close",
+    platforms: {
+      odoo: "Odoo",
+      erpnext: "ERPNext",
+      zoho: "Zoho",
+      dynamics: "Dynamics 365",
+      sap: "SAP",
+    },
+    videos: {
+      eyebrow: "Video library",
+      title: "Learn each ERP the way your team will use it",
+      body: "Six videos for every platform we implement — official product walkthroughs and practical getting-started sessions, grouped like a training channel.",
+      play: "Play video",
+    },
+    manuals: {
+      eyebrow: "User manuals",
+      title: "Preview the handbook, then take a copy",
+      body: "Drop a PDF or Word file into the manuals folder and it is listed here. Open a preview on the page, or download a copy for your team.",
+      preview: "Preview",
+      download: "Download",
+      empty: "No manual is listed for this platform yet. Add a file to the manuals library and it will show in this grid.",
+      general: "Manual",
+      previewLoading: "Preparing a preview…",
+      previewError: "This file could not be previewed here. Download it to read the full document.",
+      officeLocal: "This file type cannot be previewed here yet. Download it to read the full document.",
+    },
   },
   about: {
     eyebrow: "About Us",
@@ -551,6 +588,9 @@ export const en = {
     contactTitle: "Contact — Get a Consultation",
     contactDescription:
       "Contact us about AI-powered ERP, websites, digital marketing, hardware and network, or AI integration.",
+    learningTitle: "Learning Hub — ERP Videos and User Manuals",
+    learningDescription:
+      "Watch Odoo, ERPNext, Zoho, Dynamics 365, and SAP training videos, then preview and download ERP user manuals.",
     ogTitle: "AI Technology Solutions for Business",
     webpageName: "AI-powered technology for business",
   },

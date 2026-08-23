@@ -4,6 +4,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ServiceCard } from "@/components/ui/service-card";
+import { media, type ServiceSlug } from "@/data/media";
 
 export function ServicesPreview() {
   const { t } = useI18n();
@@ -31,6 +32,7 @@ export function ServicesPreview() {
               available={erp.available}
               featured
               tone={erp.tone}
+              image={media.services[erp.slug as ServiceSlug]}
             />
           </StaggerItem>
           {rest.map((service) => (
@@ -43,6 +45,7 @@ export function ServicesPreview() {
                 highlights={service.highlights}
                 available={service.available}
                 tone={service.tone}
+                image={media.services[service.slug as ServiceSlug]}
               />
             </StaggerItem>
           ))}

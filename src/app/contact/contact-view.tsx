@@ -5,8 +5,10 @@ import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
 import { TrackClick } from "@/components/analytics/track-click";
 import { ContactForm } from "@/features/contact/contact-form";
 import { JsonLd } from "@/components/seo/json-ld";
+import { CoverImage } from "@/components/ui/cover-image";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { contactLinks, siteConfig } from "@/config/site";
+import { media } from "@/data/media";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 function DirectLink({
@@ -67,6 +69,9 @@ export function ContactView({ defaultService }: { defaultService?: string }) {
             </h1>
             <p className="mt-4 text-muted">{t.contact.body}</p>
             <p className="mt-4 text-sm text-muted">{t.contact.placeholders}</p>
+            <div className="group mt-8 overflow-hidden rounded-2xl border border-border">
+              <CoverImage src={media.pages.contact} alt="" sizes="(max-width: 1024px) 100vw, 40vw" />
+            </div>
 
             <div className="mt-10 space-y-6">
               <DirectLink href={contactLinks.phoneHref} label={t.footer.phone} value={siteConfig.phone} event="phone_click" icon={Phone} />

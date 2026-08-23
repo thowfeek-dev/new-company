@@ -7,7 +7,9 @@ import { CtaSection } from "@/components/sections/cta-section";
 import { HowWeWorkSection } from "@/components/sections/how-we-work-section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
+import { CoverImage } from "@/components/ui/cover-image";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { media } from "@/data/media";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -26,14 +28,24 @@ export function AboutView() {
       />
 
       <section className="mesh-hero border-b border-border pb-16 pt-28 md:pt-32">
-        <div className="container-site max-w-3xl">
-          <Reveal>
+        <div className="container-site grid items-center gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{t.about.eyebrow}</p>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-6xl text-balance">
               {t.about.title}
             </h1>
             <p className="mt-5 text-lg text-muted">{t.about.whoWeAre}</p>
             <p className="mt-4 text-muted">{t.about.whoWeAreLong}</p>
+          </Reveal>
+          <Reveal delay={0.08} className="group lg:col-span-6">
+            <CoverImage
+              src={media.pages.about}
+              alt=""
+              priority
+              ratio="aspect-[16/10] lg:aspect-[5/4]"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="rounded-2xl border border-border shadow-md"
+            />
           </Reveal>
         </div>
       </section>

@@ -4,7 +4,9 @@ export type AnalyticsEvent =
   | "phone_click"
   | "whatsapp_click"
   | "email_click"
-  | "service_cta_click";
+  | "service_cta_click"
+  | "learning_video_play"
+  | "learning_manual_download";
 
 declare global {
   interface Window {

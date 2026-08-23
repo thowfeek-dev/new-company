@@ -7,8 +7,10 @@ import { CtaSection } from "@/components/sections/cta-section";
 import { VatCallout } from "@/components/sections/vat-callout";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
+import { CoverImage } from "@/components/ui/cover-image";
 import { PlatformCard } from "@/components/ui/platform-card";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { media } from "@/data/media";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export function ServicesView() {
@@ -24,13 +26,23 @@ export function ServicesView() {
       />
 
       <section className="mesh-hero border-b border-border pb-16 pt-28 md:pb-20 md:pt-32">
-        <div className="container-site max-w-3xl">
-          <Reveal>
+        <div className="container-site grid items-center gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{t.servicesPage.eyebrow}</p>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-6xl text-balance">
               {t.servicesPage.title}
             </h1>
             <p className="mt-5 text-lg text-muted">{t.servicesPage.intro}</p>
+          </Reveal>
+          <Reveal delay={0.08} className="group lg:col-span-6">
+            <CoverImage
+              src={media.pages.services}
+              alt=""
+              priority
+              ratio="aspect-[16/10] lg:aspect-[5/4]"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="rounded-2xl border border-border shadow-md"
+            />
           </Reveal>
         </div>
       </section>
@@ -47,6 +59,16 @@ export function ServicesView() {
             </p>
           </Reveal>
 
+          <Reveal className="group mt-10">
+            <CoverImage
+              src={media.services.erp}
+              alt=""
+              ratio="aspect-[21/9]"
+              sizes="100vw"
+              className="rounded-2xl border border-border"
+            />
+          </Reveal>
+
           <Reveal className="mt-14">
             <h3 className="font-display text-2xl font-bold tracking-tight">{t.servicesPage.erp.modulesTitle}</h3>
             <p className="mt-3 max-w-2xl text-muted">{t.servicesPage.erp.modulesBody}</p>
@@ -55,7 +77,7 @@ export function ServicesView() {
           <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {t.erpModules.map((item, index) => (
               <StaggerItem key={item.title}>
-                <PlatformCard name={item.title} summary={item.text} index={index} />
+                <PlatformCard name={item.title} summary={item.text} index={index} image={media.modules[index]} />
               </StaggerItem>
             ))}
           </Stagger>
@@ -68,7 +90,7 @@ export function ServicesView() {
           <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {t.erpPlatforms.map((platform, index) => (
               <StaggerItem key={platform.name}>
-                <PlatformCard name={platform.name} summary={platform.summary} index={index} />
+                <PlatformCard name={platform.name} summary={platform.summary} index={index} image={media.platforms[index]} />
               </StaggerItem>
             ))}
           </Stagger>
@@ -95,6 +117,9 @@ export function ServicesView() {
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.website.title}</h2>
               <p className="mt-4 text-muted">{t.servicesPage.website.p1}</p>
               <p className="mt-4 text-muted">{t.servicesPage.website.p2}</p>
+              <div className="group mt-6 overflow-hidden rounded-2xl border border-border">
+                <CoverImage src={media.services["website-development"]} alt="" sizes="(max-width: 1024px) 100vw, 40vw" />
+              </div>
               <TrackClick event="service_cta_click" params={{ service: "website" }}>
                 <Button asChild className="mt-8">
                   <Link href="/contact?service=Website%20Development">{t.servicesPage.website.cta}</Link>
@@ -103,10 +128,9 @@ export function ServicesView() {
             </Reveal>
             <Reveal delay={0.08} className="lg:col-span-7">
               <ul className="grid gap-3 sm:grid-cols-2">
-                {t.websiteCapabilities.map((item) => (
-                  <li key={item.title} className="rounded-xl border border-border bg-background px-4 py-4">
-                    <p className="font-medium">{item.title}</p>
-                    <p className="mt-1 text-sm text-muted">{item.text}</p>
+                {t.websiteCapabilities.map((item, index) => (
+                  <li key={item.title}>
+                    <PlatformCard name={item.title} summary={item.text} index={index} image={media.website[index]} />
                   </li>
                 ))}
               </ul>
@@ -124,12 +148,9 @@ export function ServicesView() {
             <p className="mt-4 max-w-2xl text-muted">{t.servicesPage.marketing.p2}</p>
           </Reveal>
           <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {t.marketingCapabilities.map((item) => (
+            {t.marketingCapabilities.map((item, index) => (
               <StaggerItem key={item.title}>
-                <article className="h-full rounded-xl border border-border bg-background-elevated p-5">
-                  <h3 className="font-display text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{item.text}</p>
-                </article>
+                <PlatformCard name={item.title} summary={item.text} index={index} image={media.marketing[index]} />
               </StaggerItem>
             ))}
           </Stagger>
@@ -151,6 +172,9 @@ export function ServicesView() {
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.hardware.title}</h2>
               <p className="mt-4 text-muted md:text-lg">{t.servicesPage.hardware.p1}</p>
               <p className="mt-4 text-muted">{t.servicesPage.hardware.p2}</p>
+              <div className="group mt-6 overflow-hidden rounded-2xl border border-border">
+                <CoverImage src={media.services["hardware-network"]} alt="" sizes="(max-width: 1024px) 100vw, 40vw" />
+              </div>
               <TrackClick event="service_cta_click" params={{ service: "hardware_network" }}>
                 <Button asChild className="mt-8">
                   <Link href="/contact?service=Hardware%20%26%20Network">{t.servicesPage.hardware.cta}</Link>
@@ -159,10 +183,9 @@ export function ServicesView() {
             </Reveal>
             <Reveal delay={0.08} className="lg:col-span-7">
               <ul className="grid gap-3 sm:grid-cols-2">
-                {t.hardwareCapabilities.map((item) => (
-                  <li key={item.title} className="rounded-xl border border-border bg-background px-4 py-4">
-                    <p className="font-medium">{item.title}</p>
-                    <p className="mt-1 text-sm text-muted">{item.text}</p>
+                {t.hardwareCapabilities.map((item, index) => (
+                  <li key={item.title}>
+                    <PlatformCard name={item.title} summary={item.text} index={index} image={media.hardware[index]} />
                   </li>
                 ))}
               </ul>
@@ -179,6 +202,9 @@ export function ServicesView() {
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.ai.title}</h2>
               <p className="mt-4 text-muted md:text-lg">{t.servicesPage.ai.p1}</p>
               <p className="mt-4 text-muted">{t.servicesPage.ai.p2}</p>
+              <div className="group mt-6 overflow-hidden rounded-2xl border border-border">
+                <CoverImage src={media.services["ai-integration"]} alt="" sizes="(max-width: 1024px) 100vw, 40vw" />
+              </div>
               <TrackClick event="service_cta_click" params={{ service: "ai_integration" }}>
                 <Button asChild className="mt-8">
                   <Link href="/contact?service=AI%20Integration">{t.servicesPage.ai.cta}</Link>
@@ -187,10 +213,9 @@ export function ServicesView() {
             </Reveal>
             <Reveal delay={0.08} className="lg:col-span-7">
               <ul className="grid gap-3 sm:grid-cols-2">
-                {t.aiCapabilities.map((item) => (
-                  <li key={item.title} className="rounded-xl border border-border bg-background px-4 py-4">
-                    <p className="font-medium">{item.title}</p>
-                    <p className="mt-1 text-sm text-muted">{item.text}</p>
+                {t.aiCapabilities.map((item, index) => (
+                  <li key={item.title}>
+                    <PlatformCard name={item.title} summary={item.text} index={index} image={media.ai[index]} />
                   </li>
                 ))}
               </ul>

@@ -76,6 +76,8 @@ export const siteConfig = {
     "AI integration",
     "artificial intelligence ERP",
     "AI automation",
+    "ERP tutorials",
+    "ERP user manuals",
   ],
 } as const;
 
@@ -89,5 +91,6 @@ export const navLinks = [
   { href: "/", key: "home" },
   { href: "/about", key: "about" },
   { href: "/services", key: "services" },
+  { href: "/learning", key: "learning" },
   { href: "/contact", key: "contact" },
 ] as const;
