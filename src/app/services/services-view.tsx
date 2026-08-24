@@ -90,7 +90,13 @@ export function ServicesView() {
           <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {t.erpPlatforms.map((platform, index) => (
               <StaggerItem key={platform.name}>
-                <PlatformCard name={platform.name} summary={platform.summary} index={index} image={media.platforms[index]} />
+                <PlatformCard
+                  name={platform.name}
+                  summary={platform.summary}
+                  index={index}
+                  image={media.platforms[index]}
+                  fit="contain"
+                />
               </StaggerItem>
             ))}
           </Stagger>

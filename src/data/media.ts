@@ -25,11 +25,11 @@ export const media = {
     "ai-integration": "/images/services/ai.jpg",
   },
   platforms: [
-    "/images/platforms/odoo.jpg",
-    "/images/platforms/erpnext.jpg",
-    "/images/platforms/zoho.jpg",
-    "/images/platforms/dynamics.jpg",
-    "/images/platforms/sap.jpg",
+    "/images/platforms/odoo.png?v=3",
+    "/images/platforms/erpnext.png?v=3",
+    "/images/platforms/zoho.png?v=3",
+    "/images/platforms/dynamics.png?v=3",
+    "/images/platforms/sap.png?v=3",
   ],
   modules: [
     "/images/modules/finance.jpg",
@@ -83,11 +83,11 @@ export const media = {
     "/images/ai/custom.jpg",
   ],
   learningPlatforms: {
-    odoo: "/images/platforms/odoo.jpg",
-    erpnext: "/images/platforms/erpnext.jpg",
-    zoho: "/images/platforms/zoho.jpg",
-    dynamics: "/images/platforms/dynamics.jpg",
-    sap: "/images/platforms/sap.jpg",
+    odoo: "/images/platforms/odoo.png?v=3",
+    erpnext: "/images/platforms/erpnext.png?v=3",
+    zoho: "/images/platforms/zoho.png?v=3",
+    dynamics: "/images/platforms/dynamics.png?v=3",
+    sap: "/images/platforms/sap.png?v=3",
   },
 } as const;
 

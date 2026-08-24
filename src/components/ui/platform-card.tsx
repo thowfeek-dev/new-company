@@ -8,16 +8,24 @@ export function PlatformCard({
   summary,
   index = 0,
   image,
+  fit = "cover",
 }: {
   name: string;
   summary: string;
   index?: number;
   image?: string;
+  fit?: "cover" | "contain";
 }) {
   return (
     <article className="group h-full overflow-hidden rounded-xl border border-border bg-background transition-colors duration-300 hover:border-border-strong hover:bg-background-elevated">
       {image ? (
-        <CoverImage src={image} alt="" className="border-b border-border" />
+        <CoverImage
+          src={image}
+          alt=""
+          fit={fit}
+          className="border-b border-border"
+          unoptimized={fit === "contain"}
+        />
       ) : (
         <span className={cn("mx-5 mt-5 block h-1.5 w-8 rounded-full", accents[index % accents.length])} aria-hidden />
       )}

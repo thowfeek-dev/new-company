@@ -130,6 +130,8 @@ function ManualCard({
             alt=""
             ratio="aspect-video"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            fit={manual.platform === "other" ? "cover" : "contain"}
+            unoptimized={manual.platform !== "other"}
           />
           <span className="absolute start-3 top-3 rounded-md bg-background/90 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]">
             {platform}
