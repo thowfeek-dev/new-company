@@ -7,6 +7,8 @@ type LenisInstance = {
   raf: (time: number) => void;
   destroy: () => void;
   resize: () => void;
+  stop: () => void;
+  start: () => void;
   scrollTo: (
     target: number | string | HTMLElement,
     options?: { offset?: number; immediate?: boolean; force?: boolean },
@@ -14,6 +16,102 @@ type LenisInstance = {
 };
 
 let lenis: LenisInstance | null = null;
+const scrollLocks = new Set<symbol>();
+let lockListenersBound = false;
+let lastTouchY = 0;
+
+function isPageScrollLocked() {
+  return scrollLocks.size > 0;
+}
+
+function getPopupScroller() {
+  return document.querySelector<HTMLElement>("[data-popup-scroll]");
+}
+
+function scrollPopup(deltaX: number, deltaY: number) {
+  const scroller = getPopupScroller();
+  if (!scroller) return;
+
+  if (scroller instanceof HTMLIFrameElement) {
+    try {
+      scroller.contentWindow?.scrollBy(deltaX, deltaY);
+      return;
+    } catch {
+      /* fall through */
+    }
+  }
+
+  scroller.scrollLeft += deltaX;
+  scroller.scrollTop += deltaY;
+}
+
+function onLockedWheel(event: WheelEvent) {
+  if (!isPageScrollLocked()) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  scrollPopup(event.deltaX, event.deltaY);
+}
+
+function onLockedTouchStart(event: TouchEvent) {
+  lastTouchY = event.touches[0]?.clientY ?? 0;
+}
+
+function onLockedTouchMove(event: TouchEvent) {
+  if (!isPageScrollLocked()) return;
+  const currentY = event.touches[0]?.clientY ?? lastTouchY;
+  const deltaY = lastTouchY - currentY;
+  lastTouchY = currentY;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  scrollPopup(0, deltaY);
+}
+
+function bindLockListeners() {
+  if (lockListenersBound) return;
+  window.addEventListener("wheel", onLockedWheel, { passive: false, capture: true });
+  window.addEventListener("touchstart", onLockedTouchStart, { passive: true, capture: true });
+  window.addEventListener("touchmove", onLockedTouchMove, { passive: false, capture: true });
+  lockListenersBound = true;
+}
+
+function unbindLockListeners() {
+  if (!lockListenersBound) return;
+  window.removeEventListener("wheel", onLockedWheel, { capture: true });
+  window.removeEventListener("touchstart", onLockedTouchStart, { capture: true });
+  window.removeEventListener("touchmove", onLockedTouchMove, { capture: true });
+  lockListenersBound = false;
+}
+
+function applyPageScrollLock() {
+  const locked = isPageScrollLocked();
+  const html = document.documentElement;
+  const body = document.body;
+  html.style.overflow = locked ? "hidden" : "";
+  body.style.overflow = locked ? "hidden" : "";
+  html.classList.toggle("scroll-locked", locked);
+  if (locked) {
+    lenis?.stop();
+    bindLockListeners();
+  } else {
+    lenis?.start();
+    unbindLockListeners();
+  }
+}
+
+export function acquirePageScrollLock() {
+  const id = Symbol("page-scroll-lock");
+  scrollLocks.add(id);
+  applyPageScrollLock();
+  return () => {
+    scrollLocks.delete(id);
+    applyPageScrollLock();
+  };
+}
+
+export function releaseAllPageScrollLocks() {
+  scrollLocks.clear();
+  applyPageScrollLock();
+}
 
 const HEADER_OFFSET = -88;
 
@@ -61,6 +159,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   useEffect(() => {
+    releaseAllPageScrollLocks();
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
 
@@ -100,6 +200,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       lenis = instance;
       lenisRef.current = instance;
       instance.resize();
+      if (isPageScrollLocked()) instance.stop();
 
       const resize = () => instance.resize();
       const observer = new ResizeObserver(resize);

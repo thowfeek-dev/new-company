@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { acquirePageScrollLock } from "@/components/animation/smooth-scroll";
 import { cn } from "@/lib/utils";
 
 export const Dialog = DialogPrimitive.Root;
@@ -15,12 +17,14 @@ export function DialogContent({
   closeLabel = "Close",
   ...props
 }: DialogPrimitive.DialogContentProps & { closeLabel?: string }) {
+  useEffect(() => acquirePageScrollLock(), []);
+
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-[70] bg-foreground/55 backdrop-blur-sm" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-[70] overflow-hidden bg-foreground/55 backdrop-blur-sm" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-[70] w-[min(72rem,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-background p-4 shadow-lg outline-none md:p-5",
+          "fixed left-1/2 top-1/2 z-[70] w-[min(72rem,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-background p-4 shadow-lg outline-none md:p-5",
           className,
         )}
         {...props}

@@ -84,30 +84,28 @@ export function VideoLibrary() {
       </div>
 
       <Dialog open={Boolean(active)} onOpenChange={(open) => !open && setActive(null)}>
-        <DialogContent closeLabel={t.learning.close} className="max-w-4xl p-0 md:p-0">
-          {active ? (
-            <>
-              <div className="px-5 pb-2 pt-5 pe-14">
-                <DialogTitle className="font-display text-lg font-semibold tracking-tight md:text-xl">
-                  {active.title}
-                </DialogTitle>
-                <DialogDescription className="mt-1 text-sm text-muted">
-                  {active.channel} · {labels[active.platform]}
-                </DialogDescription>
-              </div>
-              <div className="aspect-video overflow-hidden rounded-b-2xl bg-foreground">
-                <iframe
-                  title={active.title}
-                  src={youtubeEmbed(active.id)}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="h-full w-full border-0"
-                  loading="lazy"
-                />
-              </div>
-            </>
-          ) : null}
-        </DialogContent>
+        {active ? (
+          <DialogContent closeLabel={t.learning.close} className="max-w-4xl p-0 md:p-0">
+            <div className="px-5 pb-2 pt-5 pe-14">
+              <DialogTitle className="font-display text-lg font-semibold tracking-tight md:text-xl">
+                {active.title}
+              </DialogTitle>
+              <DialogDescription className="mt-1 text-sm text-muted">
+                {active.channel} · {labels[active.platform]}
+              </DialogDescription>
+            </div>
+            <div className="aspect-video overflow-hidden rounded-b-2xl bg-foreground">
+              <iframe
+                title={active.title}
+                src={youtubeEmbed(active.id)}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="h-full w-full border-0"
+                loading="lazy"
+              />
+            </div>
+          </DialogContent>
+        ) : null}
       </Dialog>
     </section>
   );

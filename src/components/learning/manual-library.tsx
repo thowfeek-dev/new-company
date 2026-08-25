@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Download, Eye, FileText } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
 import { TrackClick } from "@/components/analytics/track-click";
@@ -68,39 +68,37 @@ export function ManualLibrary({ manuals }: { manuals: ManualFile[] }) {
       </div>
 
       <Dialog open={Boolean(active)} onOpenChange={(open) => !open && setActive(null)}>
-        <DialogContent closeLabel={t.learning.close} className="flex max-h-[90svh] max-w-5xl flex-col p-0 md:p-0">
-          {active ? (
-            <>
-              <div className="flex flex-col gap-3 px-5 pb-3 pt-5 pe-14 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <DialogTitle className="font-display text-lg font-semibold tracking-tight md:text-xl">
-                    {active.title}
-                  </DialogTitle>
-                  <DialogDescription className="mt-1 text-sm text-muted">
-                    {active.platform === "other"
-                      ? `${active.ext} · ${formatFileSize(active.bytes)}`
-                      : `${t.learning.platforms[active.platform]} · ${active.ext} · ${formatFileSize(active.bytes)}`}
-                  </DialogDescription>
-                </div>
-                <TrackClick event="learning_manual_download" params={{ file: active.filename }}>
-                  <Button asChild variant="outline" size="sm" className="shrink-0">
-                    <a href={active.href} download>
-                      <Download className="h-4 w-4" aria-hidden />
-                      {t.learning.manuals.download}
-                    </a>
-                  </Button>
-                </TrackClick>
+        {active ? (
+          <DialogContent closeLabel={t.learning.close} className="flex max-h-[90svh] max-w-5xl flex-col p-0 md:p-0">
+            <div className="flex flex-col gap-3 px-5 pb-3 pt-5 pe-14 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <DialogTitle className="font-display text-lg font-semibold tracking-tight md:text-xl">
+                  {active.title}
+                </DialogTitle>
+                <DialogDescription className="mt-1 text-sm text-muted">
+                  {active.platform === "other"
+                    ? `${active.ext} · ${formatFileSize(active.bytes)}`
+                    : `${t.learning.platforms[active.platform]} · ${active.ext} · ${formatFileSize(active.bytes)}`}
+                </DialogDescription>
               </div>
-              <div className="min-h-[28rem] flex-1 overflow-hidden rounded-b-2xl border-t border-border bg-background-elevated">
-                {active.kind === "pdf" ? (
-                  <iframe title={active.title} src={active.href} className="h-[min(70svh,40rem)] w-full border-0" />
-                ) : (
-                  <OfficePreview manual={active} />
-                )}
-              </div>
-            </>
-          ) : null}
-        </DialogContent>
+              <TrackClick event="learning_manual_download" params={{ file: active.filename }}>
+                <Button asChild variant="outline" size="sm" className="shrink-0">
+                  <a href={active.href} download>
+                    <Download className="h-4 w-4" aria-hidden />
+                    {t.learning.manuals.download}
+                  </a>
+                </Button>
+              </TrackClick>
+            </div>
+            <div className="min-h-[28rem] flex-1 overflow-hidden rounded-b-2xl border-t border-border bg-background-elevated">
+              {active.kind === "pdf" ? (
+                <PdfPreview title={active.title} href={active.href} />
+              ) : (
+                <OfficePreview manual={active} />
+              )}
+            </div>
+          </DialogContent>
+        ) : null}
       </Dialog>
     </section>
   );
@@ -163,6 +161,26 @@ function ManualCard({
   );
 }
 
+function PdfPreview({ title, href }: { title: string; href: string }) {
+  const frameRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => frameRef.current?.focus(), 60);
+    return () => window.clearTimeout(timer);
+  }, [href]);
+
+  return (
+    <iframe
+      ref={frameRef}
+      title={title}
+      src={`${href}#view=FitH&toolbar=1`}
+      tabIndex={0}
+      data-popup-scroll
+      className="h-[min(70svh,40rem)] w-full border-0"
+    />
+  );
+}
+
 function OfficePreview({ manual }: { manual: ManualFile }) {
   const { t } = useI18n();
   const isWord = manual.ext === "DOC" || manual.ext === "DOCX";
@@ -193,6 +211,7 @@ function OfficePreview({ manual }: { manual: ManualFile }) {
     <iframe
       title={manual.title}
       src={officePreviewSrc(manual.href)}
+      data-popup-scroll
       className="h-[min(70svh,40rem)] w-full border-0"
     />
   );
@@ -248,7 +267,7 @@ function DocxPreview({ href }: { href: string }) {
   }
 
   return (
-    <div className="h-[min(70svh,40rem)] overflow-y-auto p-6 md:p-8">
+    <div data-popup-scroll className="h-[min(70svh,40rem)] overflow-y-auto p-6 md:p-8">
       <article
         className="mx-auto max-w-3xl text-sm leading-relaxed text-foreground [&_h1]:mb-4 [&_h1]:font-display [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:mt-6 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:font-semibold [&_p]:mb-3 [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:ps-5 [&_table]:mb-4 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-border [&_td]:p-2 [&_th]:border [&_th]:border-border [&_th]:p-2 [&_img]:hidden"
         dangerouslySetInnerHTML={{ __html: html }}
