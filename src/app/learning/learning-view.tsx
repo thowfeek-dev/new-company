@@ -58,7 +58,7 @@ export function LearningView({ manuals }: { manuals: ManualFile[] }) {
         </div>
       </section>
 
-      {/* <VideoLibrary /> */}
+      <VideoLibrary />
       <ManualLibrary manuals={manuals} />
       <CtaSection />
     </>
