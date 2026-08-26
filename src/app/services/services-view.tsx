@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
 import { TrackClick } from "@/components/analytics/track-click";
 import { CtaSection } from "@/components/sections/cta-section";
+import { EinvoiceSection } from "@/components/sections/einvoice-section";
 import { VatCallout } from "@/components/sections/vat-callout";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
@@ -115,11 +116,13 @@ export function ServicesView() {
         </div>
       </section>
 
+      <EinvoiceSection />
+
       <section id="website-development" className="scroll-mt-24 border-y border-border band-amber py-20 md:py-28">
         <div className="container-site">
           <div className="grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber">02</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber">03</p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.website.title}</h2>
               <p className="mt-4 text-muted">{t.servicesPage.website.p1}</p>
               <p className="mt-4 text-muted">{t.servicesPage.website.p2}</p>
@@ -148,7 +151,7 @@ export function ServicesView() {
       <section id="digital-marketing" className="scroll-mt-24 band-coral py-20 md:py-28">
         <div className="container-site">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-coral">03</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-coral">04</p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.marketing.title}</h2>
             <p className="mt-4 max-w-2xl text-muted md:text-lg">{t.servicesPage.marketing.p1}</p>
             <p className="mt-4 max-w-2xl text-muted">{t.servicesPage.marketing.p2}</p>
@@ -174,7 +177,7 @@ export function ServicesView() {
         <div className="container-site">
           <div className="grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">04</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">05</p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.hardware.title}</h2>
               <p className="mt-4 text-muted md:text-lg">{t.servicesPage.hardware.p1}</p>
               <p className="mt-4 text-muted">{t.servicesPage.hardware.p2}</p>
@@ -204,7 +207,7 @@ export function ServicesView() {
         <div className="container-site">
           <div className="grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo">05</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo">06</p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">{t.servicesPage.ai.title}</h2>
               <p className="mt-4 text-muted md:text-lg">{t.servicesPage.ai.p1}</p>
               <p className="mt-4 text-muted">{t.servicesPage.ai.p2}</p>

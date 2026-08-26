@@ -99,7 +99,7 @@ export const en = {
     eyebrow: "Services",
     title: "AI-powered technology that works around your business",
     description:
-      "ERP is the primary offering: the full module set, with AI in every area. Websites, digital marketing, hardware and network, and AI integration sit around that.",
+      "ERP is the primary offering: the full module set, with AI in every area. E-invoice in Qatar, websites, digital marketing, hardware and network, and AI integration sit around that.",
   },
   howWeWork: {
     eyebrow: "How we work",
@@ -155,8 +155,16 @@ export const en = {
     videos: {
       eyebrow: "Video library",
       title: "Learn each ERP the way your team will use it",
-      body: "Six videos for every platform we implement — official product walkthroughs and practical getting-started sessions, grouped like a training channel.",
+      body: "Six structured videos for every platform — Intro, then Accounting, Sales, CRM, Inventory, and Operations.",
       play: "Play video",
+    },
+    modules: {
+      intro: "Intro",
+      accounting: "Module 1 · Accounting",
+      sales: "Module 2 · Sales",
+      crm: "Module 3 · CRM",
+      inventory: "Module 4 · Inventory",
+      operations: "Module 5 · Operations",
     },
     manuals: {
       eyebrow: "User manuals",
@@ -221,7 +229,7 @@ export const en = {
     eyebrow: "Services",
     title: "ERP with AI. Then the website, digital marketing, and hardware around it.",
     intro:
-      "Five service lines — AI-powered ERP as the core offering, then websites, digital marketing, hardware and network, and AI integration. AI is used in every line where it helps. We work with businesses of every size.",
+      "Six service lines — AI-powered ERP as the core offering, then e-invoice in Qatar, websites, digital marketing, hardware and network, and AI integration. AI is used in every line where it helps. We work with businesses of every size.",
     erp: {
       title: "ERP Solutions",
       p1: "ERP helps businesses manage and connect operations in one system. We implement all modules — not only finance, inventory, sales, purchasing, and reporting. Manufacturing, HR, CRM, POS, projects, and the rest of the platform are in scope. Artificial intelligence is used for automation in every area: matching, flags, drafts, and forecasts — with staff still approving what posts.",
@@ -268,6 +276,14 @@ export const en = {
       "We build ERP with VAT support in the finance module. If VAT is implemented in Qatar, accounting can apply tax on invoices and include it in financial reports.",
     body: "This is ERP configuration inside finance — tax codes, invoice fields, and posting — not legal or tax consultancy. Registration, rates, and filing stay with the business and its advisors.",
   },
+  einvoice: {
+    eyebrow: "Qatar",
+    title: "E-invoice in Qatar",
+    short:
+      "A dedicated e-invoicing service for businesses in Qatar — structured invoices, delivery data, and audit trails ready for General Tax Authority requirements when they go live.",
+    body: "This is implementation and configuration work — not legal or tax consultancy. Scope, timelines, and filing remain with the business and its advisors. Request a demo to see how it would run for your team.",
+    demo: "Request a demo",
+  },
   services: [
     {
       slug: "erp",
@@ -280,8 +296,18 @@ export const en = {
       highlights: ["AI automation", "Odoo", "ERPNext", "Zoho", "Dynamics 365", "SAP"],
     },
     {
-      slug: "website-development",
+      slug: "e-invoice",
       number: "02",
+      title: "E-invoice in Qatar",
+      tone: "amber" as const,
+      short: "Qatar e-invoicing as its own service — structured invoices and a demo of how issuance would work for your team.",
+      href: "/services#e-invoice",
+      available: true,
+      highlights: ["Qatar e-invoice", "Structured invoices", "Demo", "GTA readiness"],
+    },
+    {
+      slug: "website-development",
+      number: "03",
       title: "Website Development",
       tone: "amber" as const,
       short: "Modern, responsive business websites — with AI assisting drafts and structure — designed around how customers actually enquire.",
@@ -291,7 +317,7 @@ export const en = {
     },
     {
       slug: "digital-marketing",
-      number: "03",
+      number: "04",
       title: "Digital Marketing",
       tone: "coral" as const,
       short: "Improve your digital presence and reach the customers who need you — with AI supporting content and campaigns, without promised ROI.",
@@ -301,7 +327,7 @@ export const en = {
     },
     {
       slug: "hardware-network",
-      number: "04",
+      number: "05",
       title: "Hardware & Network",
       tone: "navy" as const,
       short: "Network, ELV, and hardware on site, installed so your team can run it.",
@@ -311,7 +337,7 @@ export const en = {
     },
     {
       slug: "ai-integration",
-      number: "05",
+      number: "06",
       title: "AI Integration",
       tone: "indigo" as const,
       short: "Put artificial intelligence into the systems you already run — ERP, websites, digital marketing, hardware, and CCTV.",
@@ -570,6 +596,7 @@ export const en = {
     },
     enquiry: [
       { value: "ERP", label: "ERP" },
+      { value: "E-invoice Qatar", label: "E-invoice Qatar" },
       { value: "Website Development", label: "Website Development" },
       { value: "Digital Marketing", label: "Digital Marketing" },
       { value: "Hardware & Network", label: "Hardware & Network" },

@@ -57,7 +57,7 @@ export const siteConfig = {
   url: resolveSiteUrl(),
   email: readEnv(process.env.NEXT_PUBLIC_EMAIL, "[email@company.com]"),
   phone: readEnv(process.env.NEXT_PUBLIC_PHONE, "[Phone Number]"),
-  whatsapp: readEnv(process.env.NEXT_PUBLIC_WHATSAPP, "[WhatsApp Number]"),
+  whatsapp: readEnv(process.env.NEXT_PUBLIC_WHATSAPP, "+974 7235 8664"),
   address: readEnv(process.env.NEXT_PUBLIC_ADDRESS, "[Street Address], [City], [Country]"),
   gaMeasurementId: readEnv(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, ""),
   defaultKeywords: [

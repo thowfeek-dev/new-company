@@ -23,6 +23,7 @@ export const media = {
     "digital-marketing": "/images/services/marketing.jpg",
     "hardware-network": "/images/services/hardware.jpg",
     "ai-integration": "/images/services/ai.jpg",
+    "e-invoice": "/images/modules/finance.jpg",
   },
   platforms: [
     "/images/platforms/odoo.png?v=3",

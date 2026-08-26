@@ -107,8 +107,20 @@ export const services = [
     highlights: ["AI automation", "Odoo", "ERPNext", "Zoho", "Dynamics 365", "SAP"],
   },
   {
-    slug: "website-development",
+    slug: "e-invoice",
     number: "02",
+    title: "E-invoice in Qatar",
+    tone: "amber" as const,
+    short: "Qatar e-invoicing as its own service — structured invoices and a demo of how issuance would work for your team.",
+    description:
+      "A dedicated e-invoicing service for businesses in Qatar, separate from ERP module work.",
+    href: "/services#e-invoice",
+    available: true,
+    highlights: ["Qatar e-invoice", "Structured invoices", "Demo", "GTA readiness"],
+  },
+  {
+    slug: "website-development",
+    number: "03",
     title: "Website Development",
     tone: "amber" as const,
     short: "Modern, responsive business websites — with AI assisting drafts and structure — designed around how customers actually enquire.",
@@ -120,7 +132,7 @@ export const services = [
   },
   {
     slug: "digital-marketing",
-    number: "03",
+    number: "04",
     title: "Digital Marketing",
     tone: "coral" as const,
     short: "Improve your digital presence and reach the customers who need you — with AI supporting content and campaigns, without promised ROI.",
@@ -132,7 +144,7 @@ export const services = [
   },
   {
     slug: "hardware-network",
-    number: "04",
+    number: "05",
     title: "Hardware & Net",
     tone: "navy" as const,
     short: "Network, ELV, and hardware on site, installed so your team can run it.",
@@ -144,7 +156,7 @@ export const services = [
   },
   {
     slug: "ai-integration",
-    number: "05",
+    number: "06",
     title: "AI Integration",
     tone: "indigo" as const,
     short: "Put artificial intelligence into the systems you already run — ERP, websites, digital marketing, hardware, and CCTV.",
@@ -296,6 +308,14 @@ export const vatCopy = {
   body: "This is ERP configuration inside finance — tax codes, invoice fields, and posting — not legal or tax consultancy. Registration, rates, and filing stay with the business and its advisors.",
 } as const;
 
+export const einvoiceCopy = {
+  eyebrow: "Qatar",
+  title: "E-invoice in Qatar",
+  short:
+    "A dedicated e-invoicing service for businesses in Qatar — structured invoices, delivery data, and audit trails ready for General Tax Authority requirements when they go live.",
+  body: "This is implementation and configuration work — not legal or tax consultancy. Scope, timelines, and filing remain with the business and its advisors. Request a demo to see how it would run for your team.",
+} as const;
+
 export const contactPrep = [
   {
     title: "What to tell us",
@@ -313,6 +333,7 @@ export const contactPrep = [
 
 export const enquiryOptions = [
   "ERP",
+  "E-invoice Qatar",
   "Website Development",
   "Digital Marketing",
   "Hardware & Network",
