@@ -1,6 +1,6 @@
 import { LearningView } from "@/app/learning/learning-view";
 import { JsonLd } from "@/components/seo/json-ld";
-import { learningVideos, youtubeThumb } from "@/data/learning";
+import { learningVideos, videoDisplayTitle, videoThumbnail } from "@/data/learning";
 import { getLocale, getMessages } from "@/i18n/get-messages";
 import { getManuals } from "@/lib/manuals";
 import { buildMetadata } from "@/lib/seo";
@@ -41,11 +41,11 @@ export default async function LearningPage() {
             position: index + 1,
             item: {
               "@type": "VideoObject",
-              name: video.title,
-              thumbnailUrl: youtubeThumb(video.id),
+              name: videoDisplayTitle(video),
+              description: video.module,
+              thumbnailUrl: videoThumbnail(video),
               embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
               url: `https://www.youtube.com/watch?v=${video.id}`,
-              publisher: { "@type": "Organization", name: video.channel },
             },
           })),
         }}

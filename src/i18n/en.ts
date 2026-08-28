@@ -71,8 +71,8 @@ export const en = {
       orbits: {
         erp: ["Finance", "Sales", "CRM", "Inventory", "HR", "POS"],
         website: ["UI/UX", "SEO", "Mobile", "Performance"],
-        marketing: ["Search", "Content", "Campaigns", "Presence"],
-        hardware: ["AI CCTV", "Network", "ELV", "Automation"],
+        marketing: ["Content", "Campaigns", "Presence"],
+        hardware: ["CCTV", "Network", "Automation"],
       },
     },
   },

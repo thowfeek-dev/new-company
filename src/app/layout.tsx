@@ -120,7 +120,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
-          {/* <WhatsAppFloat /> */}
+          <WhatsAppFloat />
         </AppProviders>
       </body>
     </html>

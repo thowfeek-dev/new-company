@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     localPatterns: [
       { pathname: "/images/**", search: "" },
       { pathname: "/images/platforms/**" },
+      { pathname: "/images/learning/**" },
     ],
     remotePatterns: [
       {

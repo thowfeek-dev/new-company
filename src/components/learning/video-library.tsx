@@ -10,15 +10,28 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { useI18n } from "@/components/i18n/locale-provider";
 import {
   erpPlatforms,
+  learningModules,
   learningVideos,
+  videoDisplayTitle,
+  videoThumbnail,
   youtubeEmbed,
-  youtubeThumb,
   type ErpPlatform,
   type LearningVideo,
 } from "@/data/learning";
 import { cn } from "@/lib/utils";
 
 type Filter = "all" | ErpPlatform;
+
+function moduleOrder(video: LearningVideo) {
+  return learningModules.indexOf(video.module);
+}
+
+function videosForPlatform(platform: ErpPlatform) {
+  return learningVideos
+    .filter((video) => video.platform === platform)
+    .slice()
+    .sort((a, b) => moduleOrder(a) - moduleOrder(b));
+}
 
 export function VideoLibrary() {
   const { t } = useI18n();
@@ -27,7 +40,10 @@ export function VideoLibrary() {
   const labels = t.learning.platforms;
 
   const videos = useMemo(
-    () => (filter === "all" ? learningVideos : learningVideos.filter((video) => video.platform === filter)),
+    () =>
+      filter === "all"
+        ? learningVideos.slice().sort((a, b) => moduleOrder(a) - moduleOrder(b))
+        : videosForPlatform(filter),
     [filter],
   );
 
@@ -61,13 +77,11 @@ export function VideoLibrary() {
                   <h3 className="font-display text-2xl font-bold tracking-tight">{labels[platform]}</h3>
                 </Reveal>
                 <Stagger className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {learningVideos
-                    .filter((video) => video.platform === platform)
-                    .map((video) => (
-                      <StaggerItem key={video.id}>
-                        <VideoCard video={video} onPlay={setActive} playLabel={t.learning.videos.play} />
-                      </StaggerItem>
-                    ))}
+                  {videosForPlatform(platform).map((video) => (
+                    <StaggerItem key={video.id}>
+                      <VideoCard video={video} onPlay={setActive} playLabel={t.learning.videos.play} />
+                    </StaggerItem>
+                  ))}
                 </Stagger>
               </div>
             ))}
@@ -88,15 +102,15 @@ export function VideoLibrary() {
           <DialogContent closeLabel={t.learning.close} className="max-w-4xl p-0 md:p-0">
             <div className="px-5 pb-2 pt-5 pe-14">
               <DialogTitle className="font-display text-lg font-semibold tracking-tight md:text-xl">
-                {active.title}
+                {videoDisplayTitle(active)}
               </DialogTitle>
               <DialogDescription className="mt-1 text-sm text-muted">
-                {active.channel} · {labels[active.platform]}
+                {t.learning.modules[active.module]} · {labels[active.platform]}
               </DialogDescription>
             </div>
             <div className="aspect-video overflow-hidden rounded-b-2xl bg-foreground">
               <iframe
-                title={active.title}
+                title={videoDisplayTitle(active)}
                 src={youtubeEmbed(active.id)}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
@@ -121,6 +135,8 @@ function VideoCard({
   playLabel: string;
 }) {
   const { t } = useI18n();
+  const title = videoDisplayTitle(video);
+  const thumbnail = videoThumbnail(video);
 
   return (
     <article className="group h-full overflow-hidden rounded-xl border border-border bg-background transition-colors duration-300 hover:border-border-strong hover:bg-background-elevated">
@@ -129,19 +145,19 @@ function VideoCard({
           type="button"
           onClick={() => onPlay(video)}
           className="block w-full text-start"
-          aria-label={`${playLabel}: ${video.title}`}
+          aria-label={`${playLabel}: ${title}`}
         >
-          <span className="relative block aspect-video overflow-hidden bg-foreground/10">
+          <span className="relative block aspect-video overflow-hidden bg-muted">
             <Image
-              src={youtubeThumb(video.id)}
+              src={thumbnail}
               alt=""
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03] dark:brightness-[0.88]"
             />
             <span className="absolute inset-0 bg-gradient-to-t from-foreground/45 via-transparent to-transparent" />
             <span className="absolute start-3 top-3 rounded-md bg-background/90 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground">
-              {t.learning.platforms[video.platform]}
+              {t.learning.modules[video.module]}
             </span>
             <span className="absolute inset-0 flex items-center justify-center">
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-background/95 text-foreground shadow-md transition-transform duration-300 group-hover:scale-110">
@@ -150,8 +166,8 @@ function VideoCard({
             </span>
           </span>
           <span className="block p-4">
-            <span className="line-clamp-2 font-display text-base font-semibold tracking-tight">{video.title}</span>
-            <span className="mt-2 block text-sm text-muted">{video.channel}</span>
+            <span className="line-clamp-2 font-display text-base font-semibold tracking-tight">{title}</span>
+            <span className="mt-2 block text-sm text-muted">{t.learning.platforms[video.platform]}</span>
           </span>
         </button>
       </TrackClick>
