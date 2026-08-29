@@ -1,4 +1,4 @@
-export const erpPlatforms = ["erpnext", "odoo", "zoho", "dynamics", "sap"] as const;
+export const erpPlatforms = ["odoo", "zoho","erpnext", "dynamics", "sap"] as const;
 
 export type ErpPlatform = (typeof erpPlatforms)[number];
 
