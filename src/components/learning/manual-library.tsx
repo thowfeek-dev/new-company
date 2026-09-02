@@ -59,7 +59,7 @@ export function ManualLibrary({ manuals }: { manuals: ManualFile[] }) {
         ) : (
           <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((manual) => (
-              <StaggerItem key={manual.filename}>
+              <StaggerItem key={manual.href}>
                 <ManualCard manual={manual} onPreview={setActive} />
               </StaggerItem>
             ))}

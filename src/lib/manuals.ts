@@ -5,6 +5,7 @@ import { erpPlatforms, type ErpPlatform } from "@/data/learning";
 const MANUAL_DIR = path.join(process.cwd(), "public", "PDF");
 const MANUAL_HREF_BASE = "/PDF";
 const ALLOWED_EXT = new Set([".pdf", ".doc", ".docx", ".ppt", ".pptx"]);
+const PLATFORM_FOLDERS = new Set<string>(erpPlatforms);
 
 export type ManualFile = {
   filename: string;
@@ -16,8 +17,14 @@ export type ManualFile = {
   kind: "pdf" | "office" | "other";
 };
 
-function inferPlatform(filename: string): ErpPlatform | "other" {
-  const name = filename.toLowerCase();
+function toPosix(relativePath: string) {
+  return relativePath.split(path.sep).join("/");
+}
+
+function inferPlatform(relativePath: string): ErpPlatform | "other" {
+  const name = relativePath.toLowerCase().replaceAll("\\", "/");
+  const folder = name.split("/")[0];
+  if (PLATFORM_FOLDERS.has(folder)) return folder as ErpPlatform;
   if (name.includes("zoho")) return "zoho";
   if (name.includes("erpnext") || name.includes("frappe")) return "erpnext";
   if (name.includes("odoo")) return "odoo";
@@ -38,7 +45,11 @@ function titleFromFilename(filename: string) {
     .replace(/\bErp\b/g, "ERP")
     .replace(/\bSap\b/g, "SAP")
     .replace(/\bOdoo\b/g, "Odoo")
-    .replace(/\bZoho\b/g, "Zoho");
+    .replace(/\bZoho\b/g, "Zoho")
+    .replace(/\bCrm\b/g, "CRM")
+    .replace(/\bHr\b/g, "HR")
+    .replace(/\bPos\b/g, "POS")
+    .replace(/\bAnd\b/g, "and");
 }
 
 function fileKind(ext: string): ManualFile["kind"] {
@@ -47,28 +58,49 @@ function fileKind(ext: string): ManualFile["kind"] {
   return "other";
 }
 
-export async function getManuals(): Promise<ManualFile[]> {
-  let entries: string[] = [];
+function hrefFor(relativePath: string) {
+  return `${MANUAL_HREF_BASE}/${relativePath.split("/").map(encodeURIComponent).join("/")}`;
+}
+
+async function collectManualPaths(dir: string): Promise<string[]> {
+  let names: string[];
   try {
-    entries = await readdir(MANUAL_DIR);
+    names = await readdir(dir);
   } catch {
     return [];
   }
 
+  const nested = await Promise.all(
+    names.map(async (name) => {
+      if (name.startsWith(".")) return [];
+      const fullPath = path.join(dir, name);
+      const info = await stat(fullPath);
+      if (info.isDirectory()) return collectManualPaths(fullPath);
+      return [fullPath];
+    }),
+  );
+
+  return nested.flat();
+}
+
+export async function getManuals(): Promise<ManualFile[]> {
+  const files = await collectManualPaths(MANUAL_DIR);
+
   const manuals = await Promise.all(
-    entries.map(async (filename) => {
+    files.map(async (fullPath) => {
+      const filename = path.basename(fullPath);
       const ext = path.extname(filename).toLowerCase();
-      if (!ALLOWED_EXT.has(ext) || filename.startsWith(".")) return null;
-      const fullPath = path.join(MANUAL_DIR, filename);
+      if (!ALLOWED_EXT.has(ext)) return null;
       const info = await stat(fullPath);
       if (!info.isFile()) return null;
+      const relativePath = toPosix(path.relative(MANUAL_DIR, fullPath));
       return {
         filename,
         title: titleFromFilename(filename),
-        href: `${MANUAL_HREF_BASE}/${encodeURIComponent(filename)}`,
+        href: hrefFor(relativePath),
         ext: ext.replace(".", "").toUpperCase(),
         bytes: info.size,
-        platform: inferPlatform(filename),
+        platform: inferPlatform(relativePath),
         kind: fileKind(ext),
       } satisfies ManualFile;
     }),
