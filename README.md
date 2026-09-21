@@ -1,4 +1,4 @@
-# New Company
+# Infoniz Qatar
 
 Production-ready B2B website for SMB customers: ERP, website development, and digital marketing.
 
