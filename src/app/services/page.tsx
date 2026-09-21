@@ -1,4 +1,5 @@
 import { ServicesView } from "@/app/services/services-view";
+import { showErp } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import { getLocale, getMessages } from "@/i18n/get-messages";
 
@@ -9,7 +10,7 @@ export async function generateMetadata() {
     title: t.meta.servicesTitle,
     description: t.meta.servicesDescription,
     path: "/services",
-    keywords: ["Odoo implementation", "ERPNext", "Zoho", "Dynamics 365", "SAP", "website development", "AI integration", "digital marketing", "hardware and network", "AI CCTV"],
+    keywords: [...(showErp ? ["Odoo implementation", "ERPNext", "Zoho", "Dynamics 365", "SAP"] : ["ERP implementation"]), "website development", "AI integration", "digital marketing", "hardware and network", "AI CCTV"],
     locale,
   });
 }

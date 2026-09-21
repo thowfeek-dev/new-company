@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { isPlaceholder, siteConfig } from "@/config/site";
+import { erpVendorNames, isPlaceholder, siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 
 type BuildMetaInput = {
@@ -62,11 +62,7 @@ export function organizationJsonLd(description: string = siteConfig.description,
     description,
     knowsAbout: [
       "ERP",
-      "Odoo",
-      "ERPNext",
-      "Zoho",
-      "Microsoft Dynamics 365",
-      "SAP",
+      ...erpVendorNames.map((name) => (name === "Dynamics 365" ? "Microsoft Dynamics 365" : name)),
       "ERP implementation",
       "ERP modules",
       "Website development",

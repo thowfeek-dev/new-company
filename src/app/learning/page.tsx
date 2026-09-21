@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import { LearningView } from "@/app/learning/learning-view";
+import { showErp } from "@/config/site";
 import { JsonLd } from "@/components/seo/json-ld";
 import { learningVideos, videoDisplayTitle, videoThumbnail } from "@/data/learning";
 import { getLocale, getMessages } from "@/i18n/get-messages";
@@ -6,6 +8,7 @@ import { getManuals } from "@/lib/manuals";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
+  if (!showErp) return {};
   const locale = await getLocale();
   const t = await getMessages();
   return buildMetadata({
@@ -26,6 +29,8 @@ export async function generateMetadata() {
 }
 
 export default async function LearningPage() {
+  if (!showErp) notFound();
+
   const manuals = await getManuals();
   const t = await getMessages();
 

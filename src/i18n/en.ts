@@ -1,3 +1,5 @@
+import { showErp } from "@/config/site";
+
 export const en = {
   skip: "Skip to main content",
   locale: {
@@ -28,6 +30,8 @@ export const en = {
     contact: "Contact",
     phone: "Phone",
     whatsapp: "WhatsApp",
+    mobileWhatsapp: "Mobile / WhatsApp",
+    website: "Website",
     email: "Email",
     address: "Address",
     soon: "(Soon)",
@@ -293,7 +297,7 @@ export const en = {
       short: "Connect the whole business in one ERP — all modules, with AI automation in every area — in a system your team can run.",
       href: "/services#erp",
       available: true,
-      highlights: ["AI automation", "Odoo", "ERPNext", "Zoho", "Dynamics 365", "SAP"],
+      highlights: ["AI automation", ...(showErp ? ["Odoo", "ERPNext", "Zoho", "Dynamics 365", "SAP"] : ["All modules"])],
     },
     {
       slug: "e-invoice",
@@ -551,8 +555,6 @@ export const en = {
     eyebrow: "Contact",
     title: "Get the right technology support for your business",
     body: "Share your requirements and we will follow up. Mention AI-powered ERP, a website, digital marketing, hardware and network, or AI integration — we work with businesses of every size.",
-    placeholders:
-      "Company phone, WhatsApp, email, and address are placeholders until details are confirmed. Use the form anyway; if delivery is not connected yet, the page will tell you to use the details below as well.",
     prepTitle: "Before you write",
     prepBody: "A short, specific message is enough. You do not need a full brief — we will ask follow-up questions.",
     prep: [
@@ -566,7 +568,7 @@ export const en = {
       },
       {
         title: "If the form cannot send",
-        text: "Use phone, WhatsApp, or email on this page. Contact details are placeholders until the company information is confirmed.",
+        text: "Use mobile, WhatsApp, or email on this page.",
       },
     ],
   },
@@ -611,7 +613,7 @@ export const en = {
       "A technology and services partner focused on AI-powered ERP, websites, digital marketing, and hardware and network for businesses of every size.",
     servicesTitle: "Services — AI-Powered ERP, Websites, Hardware & Digital Marketing",
     servicesDescription:
-      "AI-powered ERP for Odoo, ERPNext, Zoho, Dynamics 365 and SAP, plus website development, digital marketing, hardware and network, and AI integration.",
+      `AI-powered ERP${showErp ? " for Odoo, ERPNext, Zoho, Dynamics 365 and SAP" : ""}, plus website development, digital marketing, hardware and network, and AI integration.`,
     contactTitle: "Contact — Get a Consultation",
     contactDescription:
       "Contact us about AI-powered ERP, websites, digital marketing, hardware and network, or AI integration.",

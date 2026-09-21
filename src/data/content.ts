@@ -1,3 +1,5 @@
+import { showErp } from "@/config/site";
+
 export const erpPlatforms = [
   {
     name: "Odoo",
@@ -104,7 +106,7 @@ export const services = [
       "We help businesses select, implement, and configure ERP platforms so core processes can be managed in one place, with artificial intelligence automating routine work across every module.",
     href: "/services#erp",
     available: true,
-    highlights: ["AI automation", "Odoo", "ERPNext", "Zoho", "Dynamics 365", "SAP"],
+    highlights: ["AI automation", ...(showErp ? ["Odoo", "ERPNext", "Zoho", "Dynamics 365", "SAP"] : ["All modules"])],
   },
   {
     slug: "e-invoice",
@@ -327,7 +329,7 @@ export const contactPrep = [
   },
   {
     title: "If the form cannot send",
-    text: "Use phone, WhatsApp, or email on this page. Contact details are placeholders until the company information is confirmed.",
+    text: "Use mobile, WhatsApp, or email on this page.",
   },
 ] as const;
 

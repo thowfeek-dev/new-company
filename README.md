@@ -2,7 +2,7 @@
 
 Production-ready B2B website for SMB customers: ERP, website development, and digital marketing.
 
-Company name, logo, colours, and contact details are **placeholders** until branding is confirmed. Update `src/config/site.ts` or the environment variables in `.env.example`.
+Company name, logo (`public/brand/infoniz-globe.png`), contact details, and the site URL default to Infoniz Qatar (www.infonizqatar.com). Update `src/config/site.ts` or the environment variables in `.env.example`.
 
 ## Deploy on Vercel
 
@@ -39,7 +39,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Branding placeholders
 
-Set these when details are confirmed:
+Set these to override the defaults (contact details and site URL are already set):
 
 - `NEXT_PUBLIC_COMPANY_NAME`
 - `NEXT_PUBLIC_COMPANY_LEGAL_NAME`
@@ -48,6 +48,7 @@ Set these when details are confirmed:
 - `NEXT_PUBLIC_EMAIL`
 - `NEXT_PUBLIC_ADDRESS`
 - `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_ERP` (`false` hides the Learning page and all ERP vendor names; set `true` once licences are in place)
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID`
 - `CONTACT_WEBHOOK_URL`
 

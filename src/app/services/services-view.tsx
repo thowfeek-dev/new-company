@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { CoverImage } from "@/components/ui/cover-image";
 import { PlatformCard } from "@/components/ui/platform-card";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { showErp } from "@/config/site";
 import { media } from "@/data/media";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
@@ -83,24 +84,28 @@ export function ServicesView() {
             ))}
           </Stagger>
 
-          <Reveal className="mt-14">
-            <h3 className="font-display text-2xl font-bold tracking-tight">{t.servicesPage.erp.platformsTitle}</h3>
-            <p className="mt-3 max-w-2xl text-muted">{t.servicesPage.erp.platformsBody}</p>
-          </Reveal>
+          {showErp ? (
+            <>
+              <Reveal className="mt-14">
+                <h3 className="font-display text-2xl font-bold tracking-tight">{t.servicesPage.erp.platformsTitle}</h3>
+                <p className="mt-3 max-w-2xl text-muted">{t.servicesPage.erp.platformsBody}</p>
+              </Reveal>
 
-          <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {t.erpPlatforms.map((platform, index) => (
-              <StaggerItem key={platform.name}>
-                <PlatformCard
-                  name={platform.name}
-                  summary={platform.summary}
-                  index={index}
-                  image={media.platforms[index]}
-                  fit="contain"
-                />
-              </StaggerItem>
-            ))}
-          </Stagger>
+              <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {t.erpPlatforms.map((platform, index) => (
+                  <StaggerItem key={platform.name}>
+                    <PlatformCard
+                      name={platform.name}
+                      summary={platform.summary}
+                      index={index}
+                      image={media.platforms[index]}
+                      fit="contain"
+                    />
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            </>
+          ) : null}
 
           <Reveal className="mt-10">
             <VatCallout />

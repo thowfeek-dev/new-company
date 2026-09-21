@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/brand/logo";
 import { TrackClick } from "@/components/analytics/track-click";
 import { useI18n } from "@/components/i18n/locale-provider";
@@ -86,8 +86,8 @@ export function Footer() {
 
         <div className="md:col-span-3 space-y-4">
           <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{t.footer.contact}</h2>
-          <FooterContact href={contactLinks.phoneHref} label={t.footer.phone} value={siteConfig.phone} event="phone_click" icon={Phone} />
-          <FooterContact href={contactLinks.whatsappHref} label={t.footer.whatsapp} value={siteConfig.whatsapp} event="whatsapp_click" icon={MessageCircle} />
+          <FooterContact href={contactLinks.phoneHref} label={t.footer.mobileWhatsapp} value={siteConfig.phone} event="phone_click" icon={Phone} />
+          <FooterContact href={siteConfig.url} label={t.footer.website} value={siteConfig.website} icon={Globe} />
           <FooterContact href={contactLinks.emailHref} label={t.footer.email} value={siteConfig.email} event="email_click" icon={Mail} />
           <p className="inline-flex items-start gap-2 text-sm text-muted">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />

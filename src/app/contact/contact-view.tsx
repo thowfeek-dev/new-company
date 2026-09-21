@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/animation/reveal";
 import { TrackClick } from "@/components/analytics/track-click";
 import { ContactForm } from "@/features/contact/contact-form";
@@ -68,14 +68,13 @@ export function ContactView({ defaultService }: { defaultService?: string }) {
               {t.contact.title}
             </h1>
             <p className="mt-4 text-muted">{t.contact.body}</p>
-            <p className="mt-4 text-sm text-muted">{t.contact.placeholders}</p>
             <div className="group mt-8 overflow-hidden rounded-2xl border border-border">
               <CoverImage src={media.pages.contact} alt="" sizes="(max-width: 1024px) 100vw, 40vw" />
             </div>
 
             <div className="mt-10 space-y-6">
-              <DirectLink href={contactLinks.phoneHref} label={t.footer.phone} value={siteConfig.phone} event="phone_click" icon={Phone} />
-              <DirectLink href={contactLinks.whatsappHref} label={t.footer.whatsapp} value={siteConfig.whatsapp} event="whatsapp_click" icon={MessageCircle} />
+              <DirectLink href={contactLinks.phoneHref} label={t.footer.mobileWhatsapp} value={siteConfig.phone} event="phone_click" icon={Phone} />
+              <DirectLink href={siteConfig.url} label={t.footer.website} value={siteConfig.website} icon={Globe} />
               <DirectLink href={contactLinks.emailHref} label={t.footer.email} value={siteConfig.email} event="email_click" icon={Mail} />
               <div className="flex items-start gap-3">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background">
